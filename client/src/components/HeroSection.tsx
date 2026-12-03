@@ -1,247 +1,141 @@
 /*
- * DESIGN: Cinematic Glass Hero Section with Interactive Node Graph
- * Central frosted glass card over an interactive WebGL-like canvas
- * Minimalist, high-impact typography inspired by merna.org
+ * Hero: the name, measured.
+ * The name is set as a wordmark on the proof's dot grid. Once the display face has loaded,
+ * its real metrics (ascender, cap height, x-height, baseline, descender) are read from the
+ * font with canvas measureText and drawn as orange guides with readouts in units of 1000.
+ * The guides are decoration (aria-hidden); the page reads the same without them.
  */
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ChevronDown, ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
-import OffscreenParticleBackground from "./OffscreenParticleBackground";
+import { useEffect, useRef, useState } from "react";
 
-// Cinematic fluid background 
-function CinematicBackground() {
-  const { scrollY } = useScroll();
-  const bgY = useTransform(scrollY, [0, 1000], [0, 300]);
+type Guide = { key: string; label: string; y: number; units: number };
+type Metrics = { guides: Guide[]; size: number; width: number; height: number };
 
-  return (
-    <motion.div 
-      className="absolute inset-0 overflow-hidden pointer-events-none" 
-      style={{ background: "#050810", y: bgY }}
-    >
-      <OffscreenParticleBackground />
-      
-      {/* Orb 1 - Deep Blue */}
-      <motion.div
-        className="absolute w-[80vw] h-[80vw] rounded-full mix-blend-screen filter blur-[100px] opacity-30"
-        style={{ background: "radial-gradient(circle, #0F2027 0%, transparent 70%)" }}
-        animate={{
-          x: ["-20%", "20%", "-20%"],
-          y: ["-20%", "20%", "-20%"],
-        }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-      />
-      {/* Orb 2 - Cyan/Teal */}
-      <motion.div
-        className="absolute right-0 w-[60vw] h-[60vw] rounded-full mix-blend-screen filter blur-[120px] opacity-20"
-        style={{ background: "radial-gradient(circle, #203A43 0%, transparent 70%)" }}
-        animate={{
-          x: ["20%", "-20%", "20%"],
-          y: ["20%", "-20%", "20%"],
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      />
-      {/* Orb 3 - Soft Blue highlight */}
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] rounded-full mix-blend-screen filter blur-[150px] opacity-10"
-        style={{ background: "radial-gradient(circle, #2C5364 0%, transparent 70%)" }}
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.1, 0.2, 0.1],
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-      />
-      
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.02]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(184,200,220,1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(184,200,220,1) 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-      />
+const DISPLAY_FACE = '"Hedvig Letters Serif"';
 
-      {/* Cinematic Edge Vignette */}
-      <div 
-        className="absolute inset-0 z-10 pointer-events-none"
-        style={{
-          background: "radial-gradient(ellipse at center, transparent 40%, rgba(5,8,16,0.8) 100%)"
-        }}
-      />
-      
-      {/* Decomposer-Inspired Friction-Pulse Data Nodes (Hidden on mobile for clarity) */}
-      <div className="hidden md:block absolute inset-0 pointer-events-none z-20">
-        
-        {/* Node 1: Cyan (Insights) */}
-        <div className="absolute top-[20%] right-[15%] pointer-events-auto group cursor-crosshair">
-          <div className="relative w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_16px_#22d3ee]">
-            <div className="absolute inset-[-12px] rounded-full border-2 border-cyan-400 opacity-50 animate-[ping_2s_infinite]" />
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-400 translate-y-4 group-hover:translate-y-0 bg-[rgba(10,14,26,0.95)] backdrop-blur-xl border border-[rgba(34,211,238,0.3)] p-4 rounded-xl w-56 shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                <span className="text-cyan-400 font-['JetBrains_Mono'] text-[10px] font-bold tracking-widest uppercase">System Active</span>
-              </div>
-              <p className="text-white font-['Playfair_Display'] font-bold text-lg leading-tight mb-1">10+ Years</p>
-              <p className="text-[#7A8FA8] text-xs font-['Lato']">Multidisciplinary experience driving transformation.</p>
-            </div>
-          </div>
-        </div>
+function useFontGuides(nameRef: React.RefObject<HTMLHeadingElement | null>, baseRef: React.RefObject<HTMLSpanElement | null>, boxRef: React.RefObject<HTMLDivElement | null>) {
+  const [metrics, setMetrics] = useState<Metrics | null>(null);
 
-        {/* Node 2: Red (Friction Detected) */}
-        <div className="absolute bottom-[35%] left-[18%] pointer-events-auto group cursor-crosshair">
-          <div className="relative w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_16px_#f43f5e]">
-            <div className="absolute inset-[-12px] rounded-full border-2 border-rose-500 opacity-50 animate-[ping_2.5s_infinite]" />
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-400 translate-y-4 group-hover:translate-y-0 bg-[rgba(10,14,26,0.95)] backdrop-blur-xl border border-[rgba(244,63,94,0.3)] p-4 rounded-xl w-56 shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                <span className="text-rose-500 font-['JetBrains_Mono'] text-[10px] font-bold tracking-widest uppercase">Anomaly</span>
-              </div>
-              <p className="text-white font-['Playfair_Display'] font-bold text-lg leading-tight mb-1">$30M+ Budgets</p>
-              <p className="text-[#7A8FA8] text-xs font-['Lato']">Optimized via Bayesian MMM and applied causal inference.</p>
-            </div>
-          </div>
-        </div>
+  useEffect(() => {
+    let cancelled = false;
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
 
-      </div>
-    </motion.div>
-  );
+    const measure = () => {
+      const name = nameRef.current;
+      const base = baseRef.current;
+      const box = boxRef.current;
+      if (!name || !base || !box || !ctx) return;
+      if (window.matchMedia("(max-width: 60rem)").matches) {
+        setMetrics(null);
+        return;
+      }
+      const size = parseFloat(getComputedStyle(name).fontSize);
+      ctx.font = `400 ${size}px ${DISPLAY_FACE}`;
+      const cap = ctx.measureText("H");
+      const ex = ctx.measureText("x");
+      const word = ctx.measureText(name.textContent || "");
+      const boxTop = box.getBoundingClientRect().top;
+      const baseline = base.getBoundingClientRect().bottom - boxTop;
+      const ascent = word.fontBoundingBoxAscent ?? size * 0.8;
+      const descent = word.fontBoundingBoxDescent ?? size * 0.25;
+      const units = (px: number) => Math.round((px / size) * 1000);
+      if (cancelled) return;
+      setMetrics({
+        size: Math.round(size),
+        width: Math.round(word.width),
+        height: Math.round(box.getBoundingClientRect().height),
+        guides: [
+          { key: "asc", label: "Ascender", y: baseline - ascent, units: units(ascent) },
+          { key: "cap", label: "Cap height", y: baseline - cap.actualBoundingBoxAscent, units: units(cap.actualBoundingBoxAscent) },
+          { key: "x", label: "x-height", y: baseline - ex.actualBoundingBoxAscent, units: units(ex.actualBoundingBoxAscent) },
+          { key: "base", label: "Baseline", y: baseline, units: 0 },
+          { key: "desc", label: "Descender", y: baseline + descent, units: -units(descent) },
+        ],
+      });
+    };
+
+    const ready = (document as any).fonts?.load
+      ? (document as any).fonts.load(`400 64px ${DISPLAY_FACE}`).then(() => (document as any).fonts.ready)
+      : Promise.resolve();
+    ready.then(measure).catch(() => undefined);
+
+    let frame = 0;
+    const onResize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [nameRef, baseRef, boxRef]);
+
+  return metrics;
 }
 
 export default function HeroSection() {
-  const { scrollY } = useScroll();
-  const cardY = useTransform(scrollY, [0, 800], [0, -150]);
-  const cardOpacity = useTransform(scrollY, [0, 600], [1, 0]);
+  const nameRef = useRef<HTMLHeadingElement>(null);
+  const baseRef = useRef<HTMLSpanElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const metrics = useFontGuides(nameRef, baseRef, boxRef);
 
-  const handleScrollDown = () => {
-    const el = document.getElementById("projects");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (e: React.MouseEvent, id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      <CinematicBackground />
-
-      {/* Central Glass Card with Parallax */}
-      <motion.div 
-        className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 py-24 flex justify-center"
-        style={{ y: cardY, opacity: cardOpacity }}
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col items-center text-center p-10 md:p-16 rounded-[2rem] w-full"
-          style={{
-            background: "rgba(10, 14, 26, 0.45)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            border: "1px solid rgba(232, 237, 245, 0.08)",
-            boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255,255,255,0.03)",
-          }}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5 }}
-            className="flex items-center gap-2 px-4 py-1.5 rounded-full mb-8"
-            style={{ background: "rgba(232, 237, 245, 0.05)", border: "1px solid rgba(232, 237, 245, 0.1)" }}
-          >
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
-            <span className="text-xs font-['JetBrains_Mono'] tracking-wide text-[#B8C8DC] uppercase">Available for work</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.7 }}
-            className="font-['Playfair_Display'] font-extrabold text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-4"
-            style={{ textShadow: "0 10px 30px rgba(0,0,0,0.5)" }}
-          >
+    <section id="hero" className="hero proof" aria-labelledby="hero-name">
+      <div className="container hero__inner">
+        <div className="hero__mark" ref={boxRef}>
+          {metrics && (
+            <div className="guides" aria-hidden="true">
+              <div className="guide-caption">
+                <span>Hedvig Letters Serif, in units of 1000</span>
+                <span className="num">
+                  Set at {metrics.size}px, {metrics.width}px wide
+                </span>
+              </div>
+              {metrics.guides.map((g, i) => (
+                <div key={g.key} className="guide" style={{ top: `${g.y}px`, animationDelay: `${i * 70}ms` }}>
+                  <span className="guide__readout">
+                    {g.label} {g.units}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          <h1 id="hero-name" ref={nameRef} className="hero__name">
             Abdullah Aljarallah
-          </motion.h1>
+            <span ref={baseRef} className="hero__baseline" aria-hidden="true" />
+          </h1>
+        </div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.7 }}
-            className="font-['Playfair_Display'] text-xl md:text-3xl italic text-[#B8C8DC] mb-10"
-          >
+        <div className="hero__foot">
+          <p className="hero__statement">
             I uncover value with data.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="text-sm font-['Lato'] text-[#7A8FA8] uppercase tracking-[0.2em] mb-12"
-          >
-            MSBA Candidate @ UC San Diego
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="flex flex-wrap justify-center gap-4"
-          >
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-              className="relative flex items-center gap-2 px-8 py-3.5 rounded-full bg-transparent font-bold text-sm text-[#F0F4F8] transition-all hover:text-white group overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-[#0A0E1A] rounded-full z-0"></div>
-              <div className="absolute inset-[-2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 rounded-full z-[-1] opacity-70 group-hover:opacity-100 animate-[spin_3s_linear_infinite]" style={{ backgroundSize: '200% 100%' }}></div>
-              <div className="absolute inset-[1px] bg-[#0A0E1A] rounded-full z-0 transition-colors group-hover:bg-[#0c1222]"></div>
-              <span className="relative z-10 flex items-center gap-2">
+          </p>
+          <div className="hero__side">
+            <p className="hero__line">
+              Marketing science, measurement and applied AI. MSBA candidate at UC San Diego.
+            </p>
+            <div className="actions">
+              <a href="#projects" onClick={(e) => scrollTo(e, "projects")} className="btn btn--primary crop">
                 See my work
-                <ArrowRight size={16} />
-              </span>
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.05, backgroundColor: "rgba(232,237,245,0.05)", borderColor: "rgba(232,237,245,0.4)" }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
-              className="px-8 py-3.5 rounded-full border border-[rgba(232,237,245,0.2)] text-[#B8C8DC] font-bold text-sm transition-colors"
-            >
-              About me
-            </motion.button>
-            <motion.a
-              whileHover={{ scale: 1.05, backgroundColor: "rgba(232,237,245,0.05)", borderColor: "rgba(232,237,245,0.4)" }}
-              whileTap={{ scale: 0.95 }}
-              href="/Abdullah_Aljarallah_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-full border border-[rgba(232,237,245,0.2)] text-[#B8C8DC] font-bold text-sm transition-colors"
-            >
-              Resume
-            </motion.a>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-
-      <motion.button
-        onClick={handleScrollDown}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        style={{ opacity: cardOpacity }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#4A5A6A] hover:text-[#B8C8DC] transition-colors"
-      >
-        <span className="text-[10px] font-['JetBrains_Mono'] tracking-[0.3em] uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown size={20} strokeWidth={1.5} />
-        </motion.div>
-      </motion.button>
+              </a>
+              <a href="/Abdullah_Aljarallah_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn crop">
+                Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

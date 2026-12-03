@@ -26,7 +26,7 @@ function SpotlightCursor() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
+      className="spotlight pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
       animate={{
         background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(184, 200, 220, 0.04), transparent 40%)`
       }}

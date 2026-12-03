@@ -1,10 +1,10 @@
 /*
- * DESIGN: Cyber-Dark Resume Website — Main Page
- * Assembles all sections in order with smooth scroll
- * Dark theme: #0A0E1A bg, #B8C8DC/#7A8FA8 accents (Deep Navy & Crisp White)
- * Fonts: Playfair Display (display) + Lato (body) + JetBrains Mono (labels)
+ * Home: the resume page, built in Hallmark's Studio theme (see studio.css for the stamp).
+ * Order: the name measured, the work, the document, the record, the toolkit, the ventures, the contact.
+ * Testimonials are not rendered: the quotes were placeholders (TestimonialsSection.tsx is kept for real ones).
  */
 
+import "@/studio.css";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -13,23 +13,31 @@ import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import VenturesSection from "@/components/VenturesSection";
 import CertificationsSection from "@/components/CertificationsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
 import BeyondSection from "@/components/BeyondSection";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
-    <div className="min-h-screen" style={{ background: "#0A0E1A" }}>
+    <div className="studio">
       <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <SkillsSection />
-      <VenturesSection />
-      <CertificationsSection />
-      <TestimonialsSection />
-      <BeyondSection />
+      <main>
+        <HeroSection />
+        <ProjectsSection />
+        <AboutSection />
+        <ExperienceSection />
+        <section id="skills" className="section section--paper-2" aria-labelledby="skills-title">
+          <div className="container">
+            <SkillsSection />
+            <CertificationsSection />
+          </div>
+        </section>
+        <section id="ventures" className="section section--l" aria-labelledby="ventures-title">
+          <div className="container">
+            <VenturesSection />
+            <BeyondSection />
+          </div>
+        </section>
+      </main>
       <ContactSection />
     </div>
   );

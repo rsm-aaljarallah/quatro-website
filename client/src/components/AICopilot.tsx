@@ -415,13 +415,14 @@ export default function AICopilot() {
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="relative group flex items-center gap-2.5 bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-slate-950 font-bold px-5 py-3 rounded-full shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] transition-all duration-300 scale-100 active:scale-95"
+          aria-expanded={isOpen}
+          className="copilot-launcher"
         >
-          <span className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 blur opacity-50 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-          <Bot className="w-5 h-5 text-slate-950 animate-bounce" />
-          <span className="text-sm font-['JetBrains_Mono'] font-bold text-white tracking-wide">Ask AI Copilot</span>
-          <Sparkles className="w-4 h-4 text-cyan-200 animate-pulse" />
+          <Bot className="w-5 h-5" aria-hidden="true" />
+          <span>Ask AI Copilot</span>
+          <Sparkles className="w-4 h-4" aria-hidden="true" />
         </button>
       </motion.div>
 

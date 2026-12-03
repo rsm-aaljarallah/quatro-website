@@ -1,12 +1,9 @@
 /*
- * DESIGN: Visual Gallery Projects Section (Cinematic)
- * Strips away text clutter in favor of a beautiful, image-first grid
- * Projects display their title and dynamic tags upon hover using staggered animations
+ * Work: the lead project opened as a case, then the rest as an index.
+ * The `projects` array is also read by ProjectViewer.tsx; keep its shape.
+ * Rows link to /projects/:id and hand their thumbnail to the view transition.
  */
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink } from "lucide-react";
 import { useLocation } from "wouter";
 import { flushSync } from "react-dom";
 
@@ -20,12 +17,12 @@ export const projects = [
     url: "https://equiledger.ajq8.com",
     summary: {
       problem:
-        "Splitwise capped its free tier (3–5 expenses/day, ads, paywalled essentials), making it unusable for casual group trips and dinners.",
+        "Splitwise capped its free tier (3 to 5 expenses a day, ads, paywalled essentials), making it unusable for casual group trips and dinners.",
       approach:
         "Built a frictionless, account-free expense splitter: share a link, log unlimited bills with four split types, and auto-settle with a greedy debt-simplification algorithm. Money is stored as integer cents to avoid rounding errors.",
       stack: ["React", "TypeScript", "Express", "libSQL / Turso", "Vite PWA", "Vercel"],
       result:
-        "An installable PWA on Vercel + Turso — no sign-up, no caps, no ads — that settles any group in at most n-1 payments.",
+        "An installable PWA on Vercel + Turso (no sign-up, no caps, no ads) that settles any group in at most n-1 payments.",
     },
   },
   {
@@ -124,42 +121,33 @@ export const projects = [
   },
 ];
 
-// Variants for staggered children
-const overlayVariants = {
-  initial: { opacity: 0 },
-  hover: {
-    opacity: 1,
-    transition: { staggerChildren: 0.05, delayChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  initial: { opacity: 0, y: 15 },
-  hover: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 20 } },
+// A cover that fails to load leaves its frame as plain paper instead of a broken-image icon.
+const markBroken = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  e.currentTarget.dataset.broken = "true";
 };
 
 export default function ProjectsSection() {
-  const headerRef = useRef(null);
-  const headerInView = useInView(headerRef, { once: true });
   const [, setLocation] = useLocation();
 
-  const handleNavigate = (e: React.MouseEvent<HTMLDivElement>, projectId: string) => {
-    const img = e.currentTarget.querySelector('img');
-    
+  const handleNavigate = (e: React.MouseEvent<HTMLElement>, projectId: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const img = e.currentTarget.querySelector("img");
+
     // Clear previous view transition names
-    document.querySelectorAll('.project-thumbnail').forEach((el) => {
-      (el as HTMLElement).style.viewTransitionName = '';
+    document.querySelectorAll(".project-thumbnail").forEach((el) => {
+      (el as HTMLElement).style.viewTransitionName = "";
     });
 
     if (img) {
-      img.style.viewTransitionName = 'project-hero';
+      img.style.viewTransitionName = "project-hero";
     }
 
     if (!(document as any).startViewTransition) {
       setLocation(`/projects/${projectId}`);
       return;
     }
-    
+
     (document as any).startViewTransition(() => {
       flushSync(() => {
         setLocation(`/projects/${projectId}`);
@@ -167,103 +155,85 @@ export default function ProjectsSection() {
     });
   };
 
+  const [lead, ...rest] = projects;
+
   return (
-    <section
-      id="projects"
-      className="py-24 relative"
-      style={{ background: "linear-gradient(180deg, #0A0E1A 0%, #0D1525 100%)" }}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <motion.div
-          ref={headerRef}
-          initial={{ opacity: 0, y: 20 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="flex items-center justify-center gap-4 mb-16"
-        >
-          <div className="flex-1 section-divider" />
-          <div className="mono-label tracking-[0.2em]">05 / Projects</div>
-          <div className="flex-1 section-divider" />
-        </motion.div>
-
-        {/* 3-Column Visual Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover="hover"
-              className="relative group rounded-[1rem] overflow-hidden cursor-pointer border border-[rgba(232,237,245,0.08)]"
-              style={{
-                aspectRatio: "4/3",
-                boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
-              }}
-              onClick={(e) => handleNavigate(e as any, project.id)}
-            >
-              {/* Cover Image */}
-              <motion.img
-                src={project.coverImage}
-                alt={project.title}
-                className="project-thumbnail w-full h-full object-cover"
-                variants={{
-                  initial: { scale: 1 },
-                  hover: { scale: 1.05, transition: { duration: 0.7, ease: "easeOut" } },
-                }}
-              />
-
-              {/* Hover Overlay (Frosted Glass) */}
-              <motion.div
-                variants={overlayVariants}
-                className="absolute inset-0 flex flex-col justify-end p-6"
-                style={{
-                  background: "linear-gradient(to top, rgba(10,14,26,0.95) 0%, rgba(10,14,26,0.5) 50%, transparent 100%)",
-                }}
-              >
-                <motion.span variants={itemVariants} className="text-[10px] font-['JetBrains_Mono'] uppercase tracking-widest text-cyan-400 mb-2 block">
-                  {project.type}
-                </motion.span>
-                
-                <motion.h3 variants={itemVariants} className="font-['Playfair_Display'] font-bold text-white text-xl leading-tight mb-4">
-                  {project.title}
-                </motion.h3>
-
-                {/* Dynamic Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <motion.span
-                      key={tag}
-                      variants={itemVariants}
-                      className="px-2.5 py-1 text-[10px] font-['JetBrains_Mono'] text-[#B8C8DC] bg-[rgba(232,237,245,0.06)] border border-[rgba(232,237,245,0.15)] rounded-sm backdrop-blur-md"
-                    >
-                      {tag}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
-            </motion.article>
-          ))}
+    <section id="projects" className="section" aria-labelledby="work-title">
+      <div className="container">
+        <div className="head">
+          <h2 id="work-title">Selected work</h2>
         </div>
 
-        {/* View All CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <a
-            href="/projects"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-full font-['Playfair_Display'] font-bold text-sm text-[#0A0E1A] bg-white transition-all duration-300 hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-          >
-            <ExternalLink size={14} />
-            View Full Portfolio
+        <article className="case" aria-labelledby={`case-${lead.id}`}>
+          <div>
+            <h3 id={`case-${lead.id}`} className="case__title">
+              {lead.title}
+            </h3>
+            <p className="case__type label">{lead.type}</p>
+            <dl className="case__facts set">
+              <div className="case__fact">
+                <dt>Problem</dt>
+                <dd>{lead.summary.problem}</dd>
+              </div>
+              <div className="case__fact">
+                <dt>Approach</dt>
+                <dd>{lead.summary.approach}</dd>
+              </div>
+              <div className="case__fact">
+                <dt>Result</dt>
+                <dd>{lead.summary.result}</dd>
+              </div>
+              <div className="case__fact">
+                <dt>Stack</dt>
+                <dd>{lead.summary.stack.join(", ")}</dd>
+              </div>
+            </dl>
+            <div className="actions">
+              {lead.url && (
+                <a href={lead.url} target="_blank" rel="noopener noreferrer" className="btn btn--primary crop">
+                  Open the live app
+                </a>
+              )}
+              <a href={`/projects/${lead.id}`} onClick={(e) => handleNavigate(e, lead.id)} className="btn crop">
+                Read the case
+              </a>
+            </div>
+          </div>
+          <figure className="case__figure">
+            <div className="case__frame crop crop--sheet">
+              <img src={lead.coverImage} alt={`${lead.title}, cover`} className="project-thumbnail" onError={markBroken} />
+            </div>
+            <figcaption className="case__caption label">
+              <span>{lead.tags.join(", ")}</span>
+              <span className="ratio num">4:3</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <ul className="index set" aria-label="More projects">
+          {rest.map((project) => (
+            <li key={project.id}>
+              <a
+                href={`/projects/${project.id}`}
+                onClick={(e) => handleNavigate(e, project.id)}
+                className="index__row"
+              >
+                <h3 className="index__title">{project.title}</h3>
+                <span className="index__meta">{project.type}</span>
+                <span className="index__meta">{project.tags.join(", ")}</span>
+                <span className="index__thumb">
+                  <img src={project.coverImage} alt="" loading="lazy" className="project-thumbnail" onError={markBroken} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p className="index__more">
+          <a href="/projects" className="text-link">
+            View the full portfolio
           </a>
-        </motion.div>
+        </p>
       </div>
     </section>
   );
