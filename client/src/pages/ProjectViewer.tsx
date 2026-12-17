@@ -7,20 +7,21 @@
  * - Scrollytelling progress bar
  */
 
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { Link, useParams } from "wouter";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ExternalLink, Maximize2, Minimize2, Terminal, ChevronRight, Github } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { projects as galleryProjects } from "../components/ProjectsSection";
 import { projects as fullProjects, featuredProject } from "./Projects";
-import BayesianMMMSimulator from "@/components/simulators/BayesianMMMSimulator";
-import ChurnPredictorSimulator from "@/components/simulators/ChurnPredictorSimulator";
-import NeuralVaultSimulator from "@/components/simulators/NeuralVaultSimulator";
-import ABTestingSimulator from "@/components/simulators/ABTestingSimulator";
-import MacysAICoworkerSimulator from "@/components/simulators/MacysAICoworkerSimulator";
-import EquiLedgerSimulator from "@/components/simulators/EquiLedgerSimulator";
-import OlistDeliveryPromiseDetail from "@/components/simulators/OlistDeliveryPromiseDetail";
+
+const BayesianMMMSimulator = lazy(() => import("@/components/simulators/BayesianMMMSimulator"));
+const ChurnPredictorSimulator = lazy(() => import("@/components/simulators/ChurnPredictorSimulator"));
+const NeuralVaultSimulator = lazy(() => import("@/components/simulators/NeuralVaultSimulator"));
+const ABTestingSimulator = lazy(() => import("@/components/simulators/ABTestingSimulator"));
+const MacysAICoworkerSimulator = lazy(() => import("@/components/simulators/MacysAICoworkerSimulator"));
+const EquiLedgerSimulator = lazy(() => import("@/components/simulators/EquiLedgerSimulator"));
+const OlistDeliveryPromiseDetail = lazy(() => import("@/components/simulators/OlistDeliveryPromiseDetail"));
 
 export default function ProjectViewer() {
   const params = useParams<{ slug: string }>();
@@ -183,6 +184,13 @@ export default function ProjectViewer() {
           {/* Inline Viewer / Simulator (When not fullscreen) */}
           {!fullscreen && (
             <div className="w-full">
+              <Suspense
+                fallback={
+                  <div className="w-full h-[420px] rounded-2xl border border-[rgba(232,237,245,0.08)] bg-[rgba(10,14,26,0.5)] flex items-center justify-center text-xs font-['JetBrains_Mono'] tracking-widest uppercase text-[#5A7A9A]">
+                    Loading interactive module…
+                  </div>
+                }
+              >
               {project.slug === "macys-ai-coworker" ? (
                 <MacysAICoworkerSimulator />
               ) : project.slug === "equiledger" ? (
@@ -232,6 +240,7 @@ export default function ProjectViewer() {
                   )}
                 </div>
               )}
+              </Suspense>
             </div>
           )}
 

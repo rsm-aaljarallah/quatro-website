@@ -5,12 +5,13 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import ThemePreview from "./pages/ThemePreview";
-import Projects from "./pages/Projects";
-import ProjectViewer from "./pages/ProjectViewer";
-import M1KnowledgeTest from "./pages/M1KnowledgeTest";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+
+const ThemePreview = lazy(() => import("./pages/ThemePreview"));
+const Projects = lazy(() => import("./pages/Projects"));
+const ProjectViewer = lazy(() => import("./pages/ProjectViewer"));
+const M1KnowledgeTest = lazy(() => import("./pages/M1KnowledgeTest"));
 
 function SpotlightCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -106,17 +107,25 @@ function Router() {
         exit={{ opacity: 0, filter: "blur(4px)" }}
         transition={{ duration: 0.35, ease: "easeOut" }}
       >
-        <Switch>
-          <Route path={"/"} component={Home} />
-          <Route path={"/theme-preview"} component={ThemePreview} />
-          <Route path={"/projects"} component={Projects} />
-          <Route path={"/projects/:slug"} component={ProjectViewer} />
-          <Route path={"/m1"} component={M1KnowledgeTest} />
-          <Route path={"/m1-test"} component={M1KnowledgeTest} />
-          <Route path={"/m1-prep"} component={M1KnowledgeTest} />
-          <Route path={"/404"} component={NotFound} />
-          <Route component={NotFound} />
-        </Switch>
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex items-center justify-center bg-[#050810] text-xs font-['JetBrains_Mono'] tracking-widest uppercase text-[#5A7A9A]">
+              Loading…
+            </div>
+          }
+        >
+          <Switch>
+            <Route path={"/"} component={Home} />
+            <Route path={"/theme-preview"} component={ThemePreview} />
+            <Route path={"/projects"} component={Projects} />
+            <Route path={"/projects/:slug"} component={ProjectViewer} />
+            <Route path={"/m1"} component={M1KnowledgeTest} />
+            <Route path={"/m1-test"} component={M1KnowledgeTest} />
+            <Route path={"/m1-prep"} component={M1KnowledgeTest} />
+            <Route path={"/404"} component={NotFound} />
+            <Route component={NotFound} />
+          </Switch>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );

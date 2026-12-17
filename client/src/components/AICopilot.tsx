@@ -243,7 +243,7 @@ export default function AICopilot() {
     {
       id: "1",
       sender: "ai",
-      text: "Hello! I am Abdullah's AI Copilot. Powered by local portfolio knowledge & WebMCP tools, I can analyze his **Bayesian MMM models**, walk through the **Macy's AI Marketing Coworker**, evaluate his **UC San Diego MSBA curriculum**, or calculate marketing ROI. What would you like to explore?",
+      text: "Hello! I'm Abdullah's interactive portfolio assistant. Ask about his **Olist Databricks lakehouse**, **Macy's AI Marketing Coworker**, **Bayesian MMM**, **UC San Diego MSBA**, or **advisory services**.",
     },
   ]);
   const [inputValue, setInputValue] = useState("");
@@ -313,11 +313,11 @@ export default function AICopilot() {
     setIsThinking(true);
 
     // Multi-step thinking simulation
-    setThinkingStep("Parsing intent & extracting semantic tags...");
+    setThinkingStep("Matching portfolio brief & project specs...");
     setTimeout(() => {
-      setThinkingStep("Querying portfolio FAISS vector index & WebMCP context...");
+      setThinkingStep("Loading structured metrics & ROI simulator...");
       setTimeout(() => {
-        setThinkingStep("Generating response tokens...");
+        setThinkingStep("Formatting summary...");
         setTimeout(() => {
           setIsThinking(false);
           setThinkingStep("");
@@ -380,6 +380,10 @@ export default function AICopilot() {
             genUIType = "skills";
             responseText =
               "Abdullah combines deep marketing science with modern data and AI engineering. His core technical stack includes PyMC Bayesian Econometrics, Python (pandas, scikit-learn), SQL, Databricks (Unity Catalog, Delta Lake, AI/BI, Genie), Claude MCP & FastMCP server design, Causal Inference (Difference-in-Differences), and full-stack React/TypeScript.";
+          } else if (query.includes("consult") || query.includes("advisor") || query.includes("hire") || query.includes("work with") || query.includes("book")) {
+            genUIType = "summary";
+            responseText =
+              "Abdullah advises US and GCC organizations through GrowthIQ across three tracks: (1) Marketing Science & Bayesian MMM for $1M–$30M+ media portfolios, (2) Databricks Lakehouse & AI/BI systems, and (3) Applied AI & agentic marketing workflows. Click 'Advisory' in the top bar or email mr.a.aljarallah@gmail.com to start a conversation.";
           } else if (query.includes("background") || query.includes("resume") || query.includes("experience") || query.includes("education") || query.includes("ucsd") || query.includes("kuwait")) {
             genUIType = "summary";
             responseText =
@@ -429,7 +433,7 @@ export default function AICopilot() {
         >
           <span className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 blur opacity-50 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
           <Bot className="w-5 h-5 text-slate-950 animate-bounce" />
-          <span className="text-sm font-['JetBrains_Mono'] font-bold text-white tracking-wide">Ask AI Copilot</span>
+          <span className="text-sm font-['JetBrains_Mono'] font-bold text-white tracking-wide">Portfolio Assistant</span>
           <Sparkles className="w-4 h-4 text-cyan-200 animate-pulse" />
         </button>
       </motion.div>
@@ -452,12 +456,12 @@ export default function AICopilot() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-slate-100">AJ AI Copilot</span>
+                    <span className="font-bold text-sm text-slate-100">Portfolio Assistant</span>
                     <span className="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/30 font-bold">
-                      STREAMING LLM
+                      INTERACTIVE BRIEF
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-400">FAISS RAG + WebMCP Protocol Engine</div>
+                  <div className="text-[10px] text-slate-400">Projects, Credentials &amp; ROI Simulator</div>
                 </div>
               </div>
 

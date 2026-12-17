@@ -32,7 +32,7 @@ export const featuredProject = {
   type: "Featured Project",
   url: "/macys/",
   githubUrl: "https://github.com/rsm-aaljarallah/macys-marketing-gui",
-  coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_macys_dark-YCoRpRaiXXvckqiTxdGxXu.webp",
+  coverImage: "/covers/project_macys_dark.webp",
   description:
     "A production-deployed AI coworker for Macy's marketing team, built with Next.js (Vercel) and FastAPI (Render). The system combines 6 deterministic automations and 3 LLM-powered skills to handle the full campaign lifecycle — from audience segmentation and asset discovery to compliance checking, approval briefs, and activation scheduling.",
   stats: [
@@ -81,7 +81,7 @@ export const projects = [
     url: null,
     type: "Capstone",
     number: "01",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_bayesian_mmm_dark-8h6Z9jLEykDH87WB3DNfaJ.webp",
+    coverImage: "/covers/project_bayesian_mmm_dark.webp",
   },
   {
     id: "olist-delivery-promise",
@@ -128,7 +128,7 @@ export const projects = [
     githubUrl: "https://github.com/rsm-aaljarallah/neural-vault",
     type: "Personal",
     number: "03",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_neural_vault_dark-2mhf8LzFiG7ZVxkooSr2up.webp",
+    coverImage: "/covers/project_neural_vault_dark.webp",
   },
   {
     id: "ab-testing",
@@ -144,7 +144,7 @@ export const projects = [
     githubUrl: "https://github.com/rsm-aaljarallah/quarto_site/tree/main/projects/ab_testing_cta",
     type: "Academic",
     number: "04",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_ab_testing_dark-aVeFLTSn9xgTBaEjfKywrK.webp",
+    coverImage: "/covers/project_ab_testing_dark.webp",
   },
   {
     id: "card-krueger",
@@ -160,7 +160,7 @@ export const projects = [
     githubUrl: "https://github.com/rsm-aaljarallah/quarto_site/tree/main/projects/HW2",
     type: "Academic",
     number: "05",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_card_krueger_dark-EasqFTyftE8hLKBDYy6gKm.webp",
+    coverImage: "/covers/project_card_krueger_dark.webp",
   },
   {
     id: "poisson-mle",
@@ -175,7 +175,7 @@ export const projects = [
     url: "/projects/hw3-mle.html",
     type: "Academic",
     number: "06",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_poisson_mle_themed-TXwTh4uFv8vjdn64XEY6sb.webp",
+    coverImage: "/covers/project_poisson_mle_themed.webp",
   },
   {
     id: "maxdiff",
@@ -222,7 +222,7 @@ export const projects = [
     url: null,
     type: "Academic",
     number: "09",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_roi_dashboard_dark-GTepwQzYoptmvXE7Cd63Jc.webp",
+    coverImage: "/covers/project_roi_dashboard_dark.webp",
   },
 ];
 

@@ -32,7 +32,7 @@ export const projects = [
     id: "macys-ai-coworker",
     title: "Macy's AI Marketing Coworker",
     type: "Featured Project",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_macys_dark-YCoRpRaiXXvckqiTxdGxXu.webp",
+    coverImage: "/covers/project_macys_dark.webp",
     tags: ["Next.js", "Python", "LLMs", "RAG"],
     summary: {
       problem: "Macy's media buyers spent 6+ hours weekly parsing scattered excel sheets to optimize $30M campaigns.",
@@ -45,7 +45,7 @@ export const projects = [
     id: "bayesian-mmm-capstone",
     title: "Bayesian MMM Capstone",
     type: "Capstone",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_bayesian_mmm_dark-8h6Z9jLEykDH87WB3DNfaJ.webp",
+    coverImage: "/covers/project_bayesian_mmm_dark.webp",
     tags: ["Bayesian MMM", "PyMC", "Streamlit"],
     summary: {
       problem: "Traditional MMM fails to account for prior business knowledge and outputs point estimates with no uncertainty bounds.",
@@ -72,7 +72,7 @@ export const projects = [
     id: "neural-vault",
     title: "Neural Vault",
     type: "Personal",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_neural_vault_dark-2mhf8LzFiG7ZVxkooSr2up.webp",
+    coverImage: "/covers/project_neural_vault_dark.webp",
     tags: ["Claude MCP", "Obsidian", "Agent Design"],
     summary: {
       problem: "Personal knowledge graphs in Obsidian were static and required manual querying.",
@@ -85,7 +85,7 @@ export const projects = [
     id: "ab-testing",
     title: "A/B Testing a CTA",
     type: "Academic",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_ab_testing_dark-aVeFLTSn9xgTBaEjfKywrK.webp",
+    coverImage: "/covers/project_ab_testing_dark.webp",
     tags: ["A/B Testing", "Statistics", "Python"],
     url: "/projects/ab-testing.html",
     summary: {
@@ -99,7 +99,7 @@ export const projects = [
     id: "card-krueger",
     title: "Card & Krueger Replication",
     type: "Academic",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_card_krueger_dark-EasqFTyftE8hLKBDYy6gKm.webp",
+    coverImage: "/covers/project_card_krueger_dark.webp",
     tags: ["Causal Inference", "DiD", "Economics"],
     url: "/projects/hw2.html",
     summary: {
@@ -113,7 +113,7 @@ export const projects = [
     id: "poisson-mle",
     title: "Poisson MLE",
     type: "Academic",
-    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_poisson_mle_themed-TXwTh4uFv8vjdn64XEY6sb.webp",
+    coverImage: "/covers/project_poisson_mle_themed.webp",
     tags: ["MLE", "Optimization", "Plotly"],
     url: "/projects/hw3-mle.html",
     summary: {

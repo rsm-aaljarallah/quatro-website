@@ -6,9 +6,10 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Mail, FolderOpen, FileText } from "lucide-react";
+import { Menu, X, ArrowUpRight, FolderOpen, FileText } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import CVModal from "./CVModal";
+import AdvisoryModal from "./AdvisoryModal";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -17,7 +18,6 @@ const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Ventures", href: "#ventures" },
   { label: "Certifications", href: "#certifications" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "Beyond", href: "#beyond" },
   { label: "Contact", href: "#contact" },
 ];
@@ -26,6 +26,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cvModalOpen, setCvModalOpen] = useState(false);
+  const [advisoryModalOpen, setAdvisoryModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
   const [location, setLocation] = useLocation();
 
@@ -141,14 +142,15 @@ export default function Navbar() {
           </div>
 
           {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
-            <a
-              href="mailto:mr.a.aljarallah@gmail.com?subject=Consultancy%20Inquiry"
-              className="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-sm bg-gradient-to-r from-[#7A8FA8] to-[#B8C8DC] text-[#0A0E1A] text-sm font-['Playfair_Display'] font-bold transition-all duration-200 hover:shadow-[0_0_20px_rgba(184,200,220,0.4)] hover:scale-105"
+          <div className="flex items-center gap-3 flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => setAdvisoryModalOpen(true)}
+              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/35 text-cyan-200 text-xs font-['JetBrains_Mono'] tracking-wider uppercase transition-all duration-200 hover:bg-cyan-400/20 hover:border-cyan-400/60 hover:text-white hover:shadow-[0_0_18px_rgba(34,211,238,0.22)]"
             >
-              <Mail size={13} />
-              Get Consultancy
-            </a>
+              Advisory
+              <ArrowUpRight size={13} />
+            </button>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden p-2 text-[#7A8FA8] hover:text-[#B8C8DC] transition-colors"
@@ -198,20 +200,25 @@ export default function Navbar() {
                 <FileText size={14} className="text-cyan-400" />
                 View Executive CV
               </button>
-              <a
-                href="mailto:mr.a.aljarallah@gmail.com?subject=Consultancy%20Inquiry"
-                className="flex items-center gap-2 px-4 py-3 mt-2 rounded-sm bg-gradient-to-r from-[#7A8FA8] to-[#B8C8DC] text-[#0A0E1A] text-sm font-['Playfair_Display'] font-bold"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setAdvisoryModalOpen(true);
+                }}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 mt-2 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-200 text-xs font-['JetBrains_Mono'] uppercase tracking-wider"
               >
-                <Mail size={14} />
-                Get Consultancy
-              </a>
+                Advisory &amp; Consulting
+                <ArrowUpRight size={14} />
+              </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Full-Screen CV Modal */}
+      {/* Portaled Modals */}
       <CVModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
+      <AdvisoryModal isOpen={advisoryModalOpen} onClose={() => setAdvisoryModalOpen(false)} />
     </motion.nav>
   );
 }

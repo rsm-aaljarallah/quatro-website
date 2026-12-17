@@ -190,7 +190,7 @@ export default function ContactSection() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-4 mb-16"
           >
-            <div className="mono-label tracking-[0.2em]">10 / Contact</div>
+            <div className="mono-label tracking-[0.2em]">09 / Contact</div>
             <div className="flex-1 section-divider" />
           </motion.div>
 

@@ -130,7 +130,7 @@ function MiniResumeCard({ theme, selected, onClick }: {
             className="text-[9px] px-2 py-0.5 rounded-sm font-bold"
             style={{ background: theme.gradient, color: theme.bg }}
           >
-            Get Consultancy
+            Advisory
           </div>
         </div>
 
