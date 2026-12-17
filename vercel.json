@@ -1,5 +1,31 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/macys",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/macys/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/olist-story", "destination": "/olist-story/index.html" },
+    { "source": "/olist-story/", "destination": "/olist-story/index.html" },
+    { "source": "/macys", "destination": "/macys/index.html" },
+    { "source": "/macys/", "destination": "/macys/index.html" },
+    { "source": "/macys/:route(analytics|architecture|campaign-manager|campaigns|cascade-test|ceo|dashboard|docs|evals|evidence|impact|knowledge|marketing-analyst|production-artist|rag-compare|review|ring-test|segments|senior-designer|start|story|story-edit|thales)", "destination": "/macys/:route/index.html" },
+    { "source": "/macys/:route(analytics|architecture|campaign-manager|campaigns|cascade-test|ceo|dashboard|docs|evals|evidence|impact|knowledge|marketing-analyst|production-artist|rag-compare|review|ring-test|segments|senior-designer|start|story|story-edit|thales)/", "destination": "/macys/:route/index.html" },
+    { "source": "/macys/docs/:slug(estimates|evidence_and_sources|face_validity|failure_cases|human_review_plan|test_report)", "destination": "/macys/docs/:slug/index.html" },
+    { "source": "/macys/docs/:slug(estimates|evidence_and_sources|face_validity|failure_cases|human_review_plan|test_report)/", "destination": "/macys/docs/:slug/index.html" },
+    { "source": "/macys/story-edit/login", "destination": "/macys/story-edit/login/index.html" },
+    { "source": "/macys/story-edit/login/", "destination": "/macys/story-edit/login/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist/public",
   "installCommand": "pnpm install --no-frozen-lockfile"

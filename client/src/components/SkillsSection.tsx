@@ -37,6 +37,7 @@ const skillCategories = [
     skills: [
       "Python (pandas, PyMC)",
       "R & SQL",
+      "Databricks (Unity Catalog, Delta Lake, AI/BI, Genie)",
       "Tableau / Power BI",
       "Streamlit",
       "Quarto / git",
@@ -73,7 +74,7 @@ const skillCategories = [
 ];
 
 const techStack = [
-  "Python", "PyMC", "R", "SQL", "Tableau", "Power BI",
+  "Python", "PyMC", "R", "SQL", "Databricks", "Tableau", "Power BI",
   "Streamlit", "Claude", "MCP", "Quarto", "Bayesian MMM", "Arabic",
 ];
 

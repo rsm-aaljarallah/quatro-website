@@ -6,7 +6,7 @@ const items = [
   {
     icon: Anchor,
     title: "Scuba Diving",
-    subtitle: "PADI Certified · Kuwait & Red Sea",
+    subtitle: "NAUI Instructor · Kuwait & Red Sea",
     description:
       "Certified diver and co-founder of a dive tourism venture in Kuwait. The ocean is where I disconnect — and where I learned that patience and precision matter as much underwater as they do in analytics.",
     color: "#5A9AB8",
@@ -35,7 +35,7 @@ const items = [
     title: "Building in Public",
     subtitle: "AI Tools · Knowledge Systems",
     description:
-      "Outside class hours I'm building Neural Vault — a personal AI knowledge system using Claude and Obsidian. I treat my own workflow as a product to be measured and improved.",
+      "In my spare time I'm building Neural Vault — a personal AI knowledge system using Claude and Obsidian. I treat my own workflow as a product to be measured and improved.",
     color: "#6A8AA8",
     tag: "Side Project",
   },
@@ -64,7 +64,7 @@ export default function BeyondSection() {
           transition={{ duration: 0.6 }}
           className="flex items-center gap-4 mb-16"
         >
-          <div className="mono-label">08 / Beyond the Data</div>
+          <div className="mono-label">09 / Beyond the Data</div>
           <div className="flex-1 section-divider" />
         </motion.div>
 

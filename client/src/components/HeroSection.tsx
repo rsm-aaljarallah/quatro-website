@@ -153,7 +153,7 @@ export default function HeroSection() {
             style={{ background: "rgba(232, 237, 245, 0.05)", border: "1px solid rgba(232, 237, 245, 0.1)" }}
           >
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
-            <span className="text-xs font-['JetBrains_Mono'] tracking-wide text-[#B8C8DC] uppercase">Available for work</span>
+            <span className="text-xs font-['JetBrains_Mono'] tracking-wide text-[#B8C8DC] uppercase">Advisory &amp; Consultancy</span>
           </motion.div>
 
           <motion.h1
@@ -181,7 +181,7 @@ export default function HeroSection() {
             transition={{ delay: 0.5 }}
             className="text-sm font-['Lato'] text-[#7A8FA8] uppercase tracking-[0.2em] mb-12"
           >
-            MSBA Candidate @ UC San Diego
+            MSBA Graduate · UC San Diego · Beta Gamma Sigma
           </motion.div>
 
           <motion.div

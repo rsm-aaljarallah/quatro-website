@@ -15,18 +15,18 @@ const education = [
     school: "University of California, San Diego",
     shortName: "UC San Diego",
     program: "Rady School of Management",
-    period: "Current",
+    period: "Dec 2026",
     gpa: null,
-    status: "In Progress",
+    status: "Graduated",
     highlight: true,
     color: "#B8C8DC",
     icon: GraduationCap,
     description: "STEM-designated MSBA program. Capstone in Bayesian Marketing Mix Modeling at Direct Avenue, a US performance media agency.",
     highlights: [
+      "Beta Gamma Sigma (top 20% of graduating class)",
       "Bayesian methods, optimization, classification, uplift modeling",
       "GenAI for Business (Prof. Vincent Nijs, MGTA 454)",
-      "Regression, digital disruption (Prof. Thales Teixeira)",
-      "Expected graduation: December 2026",
+      "Business Intelligence Systems (Databricks, MGTA 457)",
     ],
   },
   {
@@ -73,7 +73,7 @@ export default function EducationSection() {
   const headerInView = useInView(headerRef, { once: true });
 
   return (
-    <section id="education" className="py-24 relative" style={{ background: "#0A0E1A" }}>
+    <section id="education" className="py-24 relative overflow-hidden" style={{ background: "#0A0E1A" }}>
       {/* Background accent */}
       <div className="absolute top-1/2 right-0 w-96 h-96 rounded-full opacity-5 pointer-events-none"
         style={{ background: "radial-gradient(circle, #B8C8DC 0%, transparent 70%)", transform: "translate(40%, -50%)" }}
@@ -103,7 +103,7 @@ export default function EducationSection() {
             Academic <span className="text-gradient-cyan">Foundation</span>
           </h2>
           <p className="font-['Lato'] text-[#7A8FA8] text-lg max-w-2xl">
-            A progressive academic journey from Kuwait to the United States, culminating in a cutting-edge STEM analytics program.
+            A progressive academic journey from Kuwait to the United States, culminating in a STEM-designated MSBA program.
           </p>
         </motion.div>
 
@@ -126,7 +126,7 @@ export default function EducationSection() {
                     color: "#0A0E1A",
                   }}
                 >
-                  CURRENT ENROLLMENT
+                  GRADUATED · DEC 2026
                 </div>
               )}
 

@@ -20,6 +20,7 @@ import NeuralVaultSimulator from "@/components/simulators/NeuralVaultSimulator";
 import ABTestingSimulator from "@/components/simulators/ABTestingSimulator";
 import MacysAICoworkerSimulator from "@/components/simulators/MacysAICoworkerSimulator";
 import EquiLedgerSimulator from "@/components/simulators/EquiLedgerSimulator";
+import OlistDeliveryPromiseDetail from "@/components/simulators/OlistDeliveryPromiseDetail";
 
 export default function ProjectViewer() {
   const params = useParams<{ slug: string }>();
@@ -135,10 +136,14 @@ export default function ProjectViewer() {
             
             <div className="flex flex-wrap items-center gap-3">
               {project.url && (
-                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel={project.slug === "macys-ai-coworker" ? "noopener noreferrer nofollow" : "noopener noreferrer"}
+                >
                   <button className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-[#0A0E1A] font-bold text-sm hover:scale-105 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.15)]">
                     <ExternalLink size={16} />
-                    Open in New Tab
+                    {project.urlLabel || "Open in New Tab"}
                   </button>
                 </a>
               )}
@@ -161,14 +166,18 @@ export default function ProjectViewer() {
         {/* Document Viewer (Iframe / Content) */}
         <div className="lg:col-span-8 flex flex-col">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-['Playfair_Display'] font-bold text-xl text-white">Project Document</h3>
-            <button
-              onClick={() => setFullscreen(!fullscreen)}
-              className="flex items-center gap-2 text-sm text-[#7A8FA8] hover:text-[#B8C8DC]"
-            >
-              {fullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-              {fullscreen ? "Exit Fullscreen" : "Fullscreen"}
-            </button>
+            <h3 className="font-['Playfair_Display'] font-bold text-xl text-white">
+              {project.slug === "olist-delivery-promise" ? "Project Overview" : "Project Document"}
+            </h3>
+            {project.slug !== "olist-delivery-promise" && (
+              <button
+                onClick={() => setFullscreen(!fullscreen)}
+                className="flex items-center gap-2 text-sm text-[#7A8FA8] hover:text-[#B8C8DC]"
+              >
+                {fullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                {fullscreen ? "Exit Fullscreen" : "Fullscreen"}
+              </button>
+            )}
           </div>
           
           {/* Inline Viewer / Simulator (When not fullscreen) */}
@@ -180,6 +189,8 @@ export default function ProjectViewer() {
                 <EquiLedgerSimulator />
               ) : project.slug === "bayesian-mmm-capstone" ? (
                 <BayesianMMMSimulator />
+              ) : project.slug === "olist-delivery-promise" ? (
+                <OlistDeliveryPromiseDetail />
               ) : project.slug === "roi-dashboard-churn" ? (
                 <ChurnPredictorSimulator />
               ) : project.slug === "neural-vault" ? (

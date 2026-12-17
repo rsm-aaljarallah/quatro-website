@@ -69,7 +69,7 @@ export default function TestimonialsSection() {
           transition={{ duration: 0.6 }}
           className="flex items-center gap-4 mb-16"
         >
-          <div className="mono-label">07 / Testimonials</div>
+          <div className="mono-label">08 / Testimonials</div>
           <div className="flex-1 section-divider" />
         </motion.div>
 

@@ -51,6 +51,7 @@ function useWebMCP() {
           return [
             { title: "Macy's AI Marketing Coworker", tags: ["Next.js", "Python", "LLMs", "RAG"] },
             { title: "Bayesian MMM Capstone", tags: ["Bayesian MMM", "PyMC", "Streamlit"] },
+            { title: "Olist Delivery Promise", tags: ["Databricks", "SQL", "Unity Catalog", "Delta Lake", "AI/BI Dashboards", "Genie", "Python", "Claude"] },
             { title: "Neural Vault", tags: ["Claude MCP", "Obsidian", "Agent Design"] },
             { title: "A/B Testing a CTA", tags: ["A/B Testing", "Statistics", "Python"] },
             { title: "Card & Krueger Replication", tags: ["Causal Inference", "DiD", "Economics"] },
@@ -67,11 +68,12 @@ function useWebMCP() {
         inputSchema: { type: "object", properties: {} },
         execute() {
           return {
-            education: "MSBA Candidate @ UC San Diego (STEM-designated)",
-            core_competencies: ["Bayesian MMM", "Marketing Science", "Python", "SQL", "Claude / MCP", "Causal Inference"],
+            education: "MSBA, UC San Diego (STEM-designated, Graduated Dec 2026 · Beta Gamma Sigma)",
+            core_competencies: ["Bayesian MMM", "Marketing Science", "Python", "SQL", "Databricks (Unity Catalog, Delta Lake, AI/BI, Genie)", "Claude / MCP", "Causal Inference"],
             experience: [
-              { title: "SVP, Strategic Venture Manager", company: "Banque Misr", years: "2020 - 2023" },
-              { title: "Manager, Corporate & Credit", company: "Corplease S.A.E", years: "2018 - 2020" }
+              { title: "Public Relations Specialist", company: "Public Institution for Social Security (PIFSS), Kuwait", years: "2020 - Present" },
+              { title: "Marketing Analyst", company: "Kuwait Finance House (KFH)", years: "2017 - 2020" },
+              { title: "Account Manager", company: "Xerox, Alghanim Industries", years: "2016 - 2017" }
             ],
             summary: "Marketing operator turned measurement specialist. 10+ years bridging data science, marketing strategy, and digital transformation."
           };
@@ -87,8 +89,14 @@ function useWebMCP() {
 import { useLocation } from "wouter";
 
 function Router() {
-  const [location] = useLocation();
-  
+  const [location, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (location.length > 1 && location.endsWith("/")) {
+      setLocation(location.replace(/\/+$/, ""), { replace: true });
+    }
+  }, [location, setLocation]);
+
   return (
     <AnimatePresence mode="wait">
       <motion.div

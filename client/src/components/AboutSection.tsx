@@ -15,7 +15,8 @@ const education = [
     degree: "MSBA, STEM-designated",
     school: "UC San Diego — Rady School of Management",
     location: "San Diego, CA",
-    year: "Expected Dec 2026",
+    year: "Dec 2026",
+    honors: "Beta Gamma Sigma (top 20% of graduating class)",
     highlight: true,
   },
   {
@@ -23,6 +24,7 @@ const education = [
     school: "University of Missouri — Kansas City",
     location: "Kansas City, MO",
     year: "2015",
+    honors: null,
     highlight: false,
   }
 ];
@@ -103,7 +105,7 @@ export default function AboutSection() {
                 Abdullah Aljarallah
               </h2>
               <p className="font-['Lato'] text-[#7A8FA8] text-sm tracking-wide mb-8">
-                MSBA Candidate @ UC San Diego
+                MSBA, UC San Diego · Beta Gamma Sigma
               </p>
 
               {/* Social Links */}
@@ -153,7 +155,7 @@ export default function AboutSection() {
                   But managing multi-million dollar budgets taught me a hard truth: <strong className="text-[#E8EDF5]">marketing is often run on intuition, not inference.</strong>
                 </p>
                 <p className="font-['Lato'] text-[#7A8FA8] text-base leading-relaxed">
-                  I pivoted. I wanted to build the systems that actually measure the impact of these massive investments. Today, I am finishing my STEM-designated Master of Science in Business Analytics at UC San Diego, specializing in Bayesian Marketing Mix Modeling, causal inference, and applied AI agent systems.
+                  I pivoted. I wanted to build the systems that actually measure the impact of these massive investments. I hold a STEM-designated Master of Science in Business Analytics from UC San Diego, where I specialized in Bayesian Marketing Mix Modeling, causal inference, and applied AI agent systems.
                 </p>
               </article>
             </AnimatedSection>
@@ -178,7 +180,7 @@ export default function AboutSection() {
                       {edu.highlight && (
                         <div className="absolute top-0 right-6 -translate-y-1/2">
                           <span className="bg-cyan-400 text-[#050810] text-[9px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.5)]">
-                            Current
+                            Graduated · Dec 2026
                           </span>
                         </div>
                       )}
@@ -192,6 +194,11 @@ export default function AboutSection() {
                           <p className={`font-['Lato'] text-sm mb-2 ${edu.highlight ? 'text-cyan-400' : 'text-[#7A8FA8]'}`}>
                             {edu.school}
                           </p>
+                          {edu.honors && (
+                            <p className="font-['Lato'] text-xs text-[#94A8C0] mb-2">
+                              {edu.honors}
+                            </p>
+                          )}
                           <div className="flex items-center justify-between w-full">
                             <span className="text-xs font-['JetBrains_Mono'] text-[#4A5A6A]">{edu.location}</span>
                             <span className="text-xs font-['JetBrains_Mono'] text-cyan-400">{edu.year}</span>

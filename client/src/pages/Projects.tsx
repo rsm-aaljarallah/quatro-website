@@ -29,10 +29,9 @@ export const featuredProject = {
   subtitle: "Full-stack AI system for enterprise marketing operations",
   date: "Jan 2026 – May 2026",
   course: "MGTA 452 / 453 / 454 · UCSD Rady",
-  type: "Team Project",
-  team: "Abdullah AlJarallah · Merna Saad · Shankar D.",
-  url: "https://macysai.vercel.app/",
-  githubUrl: "https://github.com/rsm-msaad/macys-marketing-gui",
+  type: "Featured Project",
+  url: "/macys/",
+  githubUrl: "https://github.com/rsm-aaljarallah/macys-marketing-gui",
   coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_macys_dark-YCoRpRaiXXvckqiTxdGxXu.webp",
   description:
     "A production-deployed AI coworker for Macy's marketing team, built with Next.js (Vercel) and FastAPI (Render). The system combines 6 deterministic automations and 3 LLM-powered skills to handle the full campaign lifecycle — from audience segmentation and asset discovery to compliance checking, approval briefs, and activation scheduling.",
@@ -64,7 +63,7 @@ export const projects = [
     description:
       "A modern expense-splitting app built after Splitwise locked its free tier behind daily caps and ads. Create a group, share a link, and split unlimited bills — no sign-up required. Supports equal, percentage, exact, and share-based splits with money stored as integer cents (no rounding errors), real-time balances, and a greedy debt-simplification engine that settles any group in at most n-1 payments. Ships as an installable PWA deployed on Vercel + Turso (serverless SQLite).",
     url: "https://equiledger.ajq8.com",
-    githubUrl: "https://github.com/rsm-aaljarallah/split-wise",
+    githubUrl: null,
     type: "Personal",
     number: "00",
     coverImage: "/project_equiledger.png",
@@ -74,7 +73,7 @@ export const projects = [
     slug: "bayesian-mmm-capstone",
     title: "Bayesian MMM Capstone",
     subtitle: "Marketing Mix Modeling for Direct Avenue",
-    date: "Mar – Dec 2026",
+    date: "Mar – Jun 2026",
     course: "MSBA Capstone · UCSD Rady",
     tags: ["Bayesian MMM", "PyMC", "Streamlit", "scikit-learn", "Claude"],
     description:
@@ -83,6 +82,37 @@ export const projects = [
     type: "Capstone",
     number: "01",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_bayesian_mmm_dark-8h6Z9jLEykDH87WB3DNfaJ.webp",
+  },
+  {
+    id: "olist-delivery-promise",
+    slug: "olist-delivery-promise",
+    title: "Olist Delivery Promise",
+    subtitle: "A Databricks lakehouse that finds where a marketplace breaks its delivery promise",
+    date: "Nov – Dec 2026",
+    course: "MGTA 457 Business Intelligence Systems · UCSD Rady",
+    type: "BI & Lakehouse",
+    url: "/olist-story/index.html",
+    urlLabel: "Project story",
+    githubUrl: "https://github.com/rsm-aaljarallah/mgta457-olist",
+    number: "02",
+    coverImage: "/project_olist.png",
+    description:
+      "A medallion lakehouse in Databricks over 99,441 Brazilian marketplace orders, joined to the seller funnel and census population. I built the pipeline from 13 raw files to three AI/BI dashboards: 31 cleaning rules with a quarantine table, a star schema kept current with MERGE, a governed metric view, and a weekly job that refreshes the dashboards only when every data quality check passes. The answer: the 8.6% of orders that miss their promised date draw 36.7% of the 1 and 2 star reviews, one route (São Paulo to Rio) carries more excess late orders than the next nine combined, and promising three days later would fix less than a quarter of it.",
+    stats: [
+      { label: "Orders", value: "99,441" },
+      { label: "Cleaning Rules", value: "31" },
+      { label: "Quality Checks", value: "26" },
+      { label: "Genie Benchmarks", value: "11/11" },
+    ],
+    highlights: [
+      "Bronze, Silver, Gold in Unity Catalog with 9 primary and 15 foreign keys declared and tested on every build",
+      "MERGE upserts proven by replaying a later extract: a second run changes 0 rows",
+      "Weekly job with a gate: a failed check stops the dashboard refresh and emails the owner",
+      "Genie space for plain-English questions, 11 of 11 benchmark answers correct",
+      "ai_classify labelled 10,035 negative reviews, checked against 130 read by hand",
+      "Built with Claude agents, then audited against an independent pandas rebuild of every order",
+    ],
+    tags: ["Databricks", "SQL", "Unity Catalog", "Delta Lake", "AI/BI Dashboards", "Genie", "Python", "Claude"],
   },
   {
     id: "neural-vault",
@@ -97,7 +127,7 @@ export const projects = [
     url: null,
     githubUrl: "https://github.com/rsm-aaljarallah/neural-vault",
     type: "Personal",
-    number: "02",
+    number: "03",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_neural_vault_dark-2mhf8LzFiG7ZVxkooSr2up.webp",
   },
   {
@@ -113,7 +143,7 @@ export const projects = [
     url: "/projects/ab-testing.html",
     githubUrl: "https://github.com/rsm-aaljarallah/quarto_site/tree/main/projects/ab_testing_cta",
     type: "Academic",
-    number: "03",
+    number: "04",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_ab_testing_dark-aVeFLTSn9xgTBaEjfKywrK.webp",
   },
   {
@@ -129,7 +159,7 @@ export const projects = [
     url: "/projects/hw2.html",
     githubUrl: "https://github.com/rsm-aaljarallah/quarto_site/tree/main/projects/HW2",
     type: "Academic",
-    number: "04",
+    number: "05",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_card_krueger_dark-EasqFTyftE8hLKBDYy6gKm.webp",
   },
   {
@@ -144,7 +174,7 @@ export const projects = [
       "Full MLE pipeline from scratch: hand-coded log-likelihood, BFGS optimization, Hessian-based standard errors, and animated counterfactual analysis. Interactive Plotly charts with a Poisson Explorer widget. Verified against statsmodels GLM to machine precision.",
     url: "/projects/hw3-mle.html",
     type: "Academic",
-    number: "05",
+    number: "06",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_poisson_mle_themed-TXwTh4uFv8vjdn64XEY6sb.webp",
   },
   {
@@ -191,7 +221,7 @@ export const projects = [
       "Power BI dashboard with ~23% modeled ROI lift across multi-channel performance; churn prediction model with 87% accuracy and ~15% projected churn reduction across financial services case data.",
     url: null,
     type: "Academic",
-    number: "06",
+    number: "09",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_roi_dashboard_dark-GTepwQzYoptmvXE7Cd63Jc.webp",
   },
 ];
@@ -206,9 +236,9 @@ export default function Projects() {
     return projects.filter((p) => {
       const matchesCategory =
         activeCategory === "All" ||
-        (activeCategory === "AI Systems" && (p.tags.includes("LLM") || p.tags.includes("Claude") || p.type === "Team Project" || p.id === "neural-vault")) ||
+        (activeCategory === "AI Systems" && (p.tags.includes("LLM") || p.tags.includes("Claude") || p.id === "neural-vault")) ||
         (activeCategory === "Causal Inference" && (p.tags.includes("Causal Inference") || p.tags.includes("DiD"))) ||
-        (activeCategory === "Marketing Analytics" && (p.tags.includes("Bayesian MMM") || p.tags.includes("MaxDiff") || p.tags.includes("Key Drivers") || p.tags.includes("Power BI"))) ||
+        (activeCategory === "Marketing Analytics" && (p.tags.includes("Bayesian MMM") || p.tags.includes("MaxDiff") || p.tags.includes("Key Drivers") || p.tags.includes("Power BI") || p.tags.includes("Databricks"))) ||
         (activeCategory === "Academic" && p.type === "Academic");
 
       const query = searchQuery.toLowerCase().trim();
@@ -350,7 +380,7 @@ export default function Projects() {
                       letterSpacing: "0.15em",
                     }}
                   >
-                    Team Project
+                    {featuredProject.type}
                   </span>
                   <span className="text-xs" style={{ color: "#3A4A5A" }}>{featuredProject.date}</span>
                   <span className="text-xs" style={{ color: "#3A4A5A" }}>{featuredProject.course}</span>
@@ -363,14 +393,10 @@ export default function Projects() {
                   {featuredProject.title}
                 </h2>
                 <p
-                  className="text-sm italic mb-2"
+                  className="text-sm italic mb-5"
                   style={{ color: "#7A8FA8", fontFamily: "'Playfair Display', serif" }}
                 >
                   {featuredProject.subtitle}
-                </p>
-                <p className="text-xs flex items-center gap-1.5 mb-5" style={{ color: "#3A4A5A" }}>
-                  <Users size={11} />
-                  {featuredProject.team}
                 </p>
 
                 {/* Stats */}
@@ -597,6 +623,19 @@ export default function Projects() {
                         View Project
                       </motion.button>
                     </Link>
+                    {"urlLabel" in project && project.urlLabel && project.url && (
+                      <a href={project.url} target="_blank" rel="noopener noreferrer">
+                        <motion.button
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          className="flex items-center gap-1.5 px-4 py-2 text-xs"
+                          style={{ border: "1px solid rgba(232,237,245,0.1)", color: "#B8C8DC" }}
+                        >
+                          <ExternalLink size={11} />
+                          {project.urlLabel}
+                        </motion.button>
+                      </a>
+                    )}
                     {project.githubUrl && (
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                         <motion.button
@@ -620,7 +659,7 @@ export default function Projects() {
         {/* Footer note */}
         <div className="pb-16 text-center">
           <p className="text-xs" style={{ color: "#2A3A4A" }}>
-            More projects added as the MSBA program progresses
+            Selected work from UC San Diego Rady and independent projects
           </p>
         </div>
       </div>

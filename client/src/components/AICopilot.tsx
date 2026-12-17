@@ -130,7 +130,7 @@ function SkillsRadarCard() {
     { name: "Python / PyMC / Optimization", level: 94, category: "Data Science" },
     { name: "Claude MCP & Agentic Workflows", level: 95, category: "AI Engineering" },
     { name: "Causal Inference & DiD", level: 91, category: "Marketing Science" },
-    { name: "SQL & Data Pipeline Architecture", level: 88, category: "Engineering" },
+    { name: "SQL & Databricks (Unity Catalog, Delta Lake, AI/BI, Genie)", level: 92, category: "Engineering" },
   ];
 
   return (
@@ -150,7 +150,7 @@ function SkillsRadarCard() {
       </div>
 
       <p className="text-xs text-slate-300 mb-3">
-        MSBA Candidate @ UC San Diego (Expected Dec 2026). 10+ years bridging data science, marketing leadership, and AI agents.
+        MSBA Graduate, UC San Diego (Dec 2026 · Beta Gamma Sigma). 10+ years bridging data science, marketing leadership, and AI systems.
       </p>
 
       <div className="space-y-3 font-['JetBrains_Mono']">
@@ -210,8 +210,8 @@ function ExecSummaryCard() {
         <div className="flex gap-3 items-start">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
           <div>
-            <strong className="text-slate-100 block mb-0.5">MSBA @ UC San Diego Rady (Expected Dec 2026)</strong>
-            Specializing in Bayesian MMM, PyMC econometrics, causal inference, and LLM agent systems.
+            <strong className="text-slate-100 block mb-0.5">MSBA Graduate, UC San Diego Rady (Dec 2026 · Beta Gamma Sigma)</strong>
+            Specializing in Bayesian MMM, PyMC econometrics, causal inference, Databricks lakehouse systems, and LLM agent workflows.
           </div>
         </div>
 
@@ -367,18 +367,27 @@ export default function AICopilot() {
             };
             responseText =
               "Neural Vault is a two-layer AI knowledge architecture presented at UCSD MGTA 454. It links Claude's native memory with a structured Obsidian wiki via a Context Injection Protocol (CIP), reducing token context overhead by 62% while preserving 94% retrieval precision.";
+          } else if (query.includes("olist") || query.includes("databricks") || query.includes("genie") || query.includes("lakehouse") || query.includes("delivery")) {
+            genUIType = "project";
+            projectData = {
+              title: "Olist Delivery Promise",
+              tags: ["Databricks", "SQL", "Unity Catalog", "Delta Lake", "AI/BI Dashboards", "Genie"],
+              slug: "olist-delivery-promise",
+            };
+            responseText =
+              "Olist Delivery Promise is a Databricks medallion lakehouse over 99,441 Brazilian marketplace orders from 13 raw files. It includes 31 Silver cleaning rules with quarantine, a Kimball star schema updated via MERGE, a governed metric view, 26 automated checks gating a weekly refresh job, three AI/BI dashboards, a Genie space (11 of 11 benchmark answers correct), and ai_classify over 10,035 negative reviews.";
           } else if (query.includes("skill") || query.includes("stack") || query.includes("python") || query.includes("pymc") || query.includes("sql")) {
             genUIType = "skills";
             responseText =
-              "Abdullah combines deep marketing science with modern AI engineering. His core technical stack includes PyMC Bayesian Econometrics, Python (polars, scikit-learn), Claude MCP & FastMCP server design, Causal Inference (Difference-in-Differences), SQL pipeline design, and full-stack React/TypeScript.";
+              "Abdullah combines deep marketing science with modern data and AI engineering. His core technical stack includes PyMC Bayesian Econometrics, Python (pandas, scikit-learn), SQL, Databricks (Unity Catalog, Delta Lake, AI/BI, Genie), Claude MCP & FastMCP server design, Causal Inference (Difference-in-Differences), and full-stack React/TypeScript.";
           } else if (query.includes("background") || query.includes("resume") || query.includes("experience") || query.includes("education") || query.includes("ucsd") || query.includes("kuwait")) {
             genUIType = "summary";
             responseText =
-              "Abdullah has over 10 years of experience managing $30M+ marketing portfolios in banking, government, and enterprise tech (Kuwait Finance House). He is currently completing his STEM-designated MSBA at UC San Diego Rady School of Management (Expected Dec 2026), specializing in marketing analytics and applied AI systems.";
+              "Abdullah has over 10 years of experience managing $30M+ marketing portfolios in banking, government, and enterprise tech (Kuwait Finance House, PIFSS, Xerox). He graduated with a STEM-designated MSBA from UC San Diego Rady School of Management (Dec 2026, Beta Gamma Sigma top 20%), and advises organizations on marketing science, measurement, and applied AI systems.";
           } else {
             genUIType = "skills";
             responseText =
-              "I am Abdullah's portfolio AI Copilot. Abdullah is an MSBA Candidate at UC San Diego (Expected Dec 2026) specializing in Bayesian Marketing Mix Modeling, FastMCP protocol tools, Causal Inference, and full-stack AI applications. Here is a verified breakdown of his technical competencies:";
+              "I am Abdullah's portfolio AI Copilot. Abdullah is a UC San Diego MSBA graduate (Dec 2026, Beta Gamma Sigma) specializing in Bayesian Marketing Mix Modeling, Databricks (Unity Catalog, Delta Lake, AI/BI, Genie), FastMCP protocol tools, Causal Inference, and applied AI consultancy. Here is a verified breakdown of his technical competencies:";
           }
 
           streamResponse(responseText, genUIType, projectData);
@@ -399,9 +408,9 @@ export default function AICopilot() {
 
   const suggestionChips = [
     "🚀 Macy's AI Coworker Specs",
+    "📦 Olist Databricks Lakehouse",
     "📊 Model Bayesian MMM ROI",
     "💡 EquiLedger Debt Algorithm",
-    "🧠 Neural Vault Architecture",
     "💼 View Executive Summary",
   ];
 

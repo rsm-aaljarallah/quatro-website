@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /macys
+Disallow: /macys/
 
 Sitemap: https://ajq8.com/sitemap.xml

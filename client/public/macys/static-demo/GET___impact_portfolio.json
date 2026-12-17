@@ -1,0 +1,758 @@
+{
+  "campaigns": [
+    {
+      "campaign_id": "MDC-2026-MD-001",
+      "campaign_name": "Mother's Day Beauty Event",
+      "current_step": 1,
+      "is_complete": false,
+      "completed_step_count": 0,
+      "hero": {
+        "labor_hours_saved": 0.0,
+        "dollars_saved": 0,
+        "dollars_saved_range": {
+          "low": 0,
+          "high": 0
+        },
+        "baseline_elapsed_days": 35.0,
+        "ai_elapsed_days": 8.0,
+        "pct_reduction": 0,
+        "full_campaign_pct_reduction": 77
+      },
+      "labor_totals": {
+        "baseline_hours": 154,
+        "ai_hours": 34
+      },
+      "steps": [
+        {
+          "step": "1",
+          "step_name": "Briefing",
+          "completed": false,
+          "baseline_days": {
+            "low": 3,
+            "high": 5,
+            "mid": 4.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 12,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 10,
+          "dollars_saved": 750
+        },
+        {
+          "step": "2",
+          "step_name": "Segmentation",
+          "completed": false,
+          "baseline_days": {
+            "low": 2,
+            "high": 3,
+            "mid": 2.5
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 8,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 6,
+          "dollars_saved": 450
+        },
+        {
+          "step": "3",
+          "step_name": "SKU Selection",
+          "completed": false,
+          "baseline_days": {
+            "low": 3,
+            "high": 5,
+            "mid": 4.0
+          },
+          "ai_supported_days": {
+            "low": 0.5,
+            "high": 0.75,
+            "mid": 0.625
+          },
+          "baseline_labor_hours": 12,
+          "ai_labor_hours": 4,
+          "labor_hours_saved": 8,
+          "dollars_saved": 600
+        },
+        {
+          "step": "4",
+          "step_name": "Creative Production",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 10,
+            "mid": 7.5
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        },
+        {
+          "step": "5",
+          "step_name": "Layout Assembly",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 7,
+            "mid": 6.0
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        },
+        {
+          "step": "6",
+          "step_name": "Final Approval",
+          "completed": false,
+          "baseline_days": {
+            "low": 3,
+            "high": 7,
+            "mid": 5.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 20,
+          "ai_labor_hours": 3,
+          "labor_hours_saved": 17,
+          "dollars_saved": 1275
+        },
+        {
+          "step": "7",
+          "step_name": "Localization",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 8,
+            "mid": 6.5
+          },
+          "ai_supported_days": {
+            "low": 0.125,
+            "high": 0.25,
+            "mid": 0.1875
+          },
+          "baseline_labor_hours": 18,
+          "ai_labor_hours": 1,
+          "labor_hours_saved": 17,
+          "dollars_saved": 1275
+        },
+        {
+          "step": "8",
+          "step_name": "Activation",
+          "completed": false,
+          "baseline_days": {
+            "low": 1,
+            "high": 3,
+            "mid": 2.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 6,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 4,
+          "dollars_saved": 300
+        },
+        {
+          "step": "9",
+          "step_name": "Monitoring",
+          "completed": false,
+          "baseline_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 6,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 4,
+          "dollars_saved": 300
+        },
+        {
+          "step": "10",
+          "step_name": "Reporting",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 10,
+            "mid": 7.5
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        }
+      ],
+      "quality": {
+        "compliance_findings": 0,
+        "compliance_failures": 0,
+        "revision_rounds": 0,
+        "evidence_coverage_steps": 0,
+        "evidence_coverage_pct": 0,
+        "mcp_invocations": 0
+      }
+    },
+    {
+      "campaign_id": "MDC-2025-SP-BTY",
+      "campaign_name": "Spring Beauty Refresh",
+      "current_step": 11,
+      "is_complete": true,
+      "completed_step_count": 10,
+      "hero": {
+        "labor_hours_saved": 120.0,
+        "dollars_saved": 9000,
+        "dollars_saved_range": {
+          "low": 7200,
+          "high": 10800
+        },
+        "baseline_elapsed_days": 35.0,
+        "ai_elapsed_days": 8.0,
+        "pct_reduction": 77,
+        "full_campaign_pct_reduction": 77
+      },
+      "labor_totals": {
+        "baseline_hours": 154,
+        "ai_hours": 34
+      },
+      "steps": [
+        {
+          "step": "1",
+          "step_name": "Briefing",
+          "completed": true,
+          "baseline_days": {
+            "low": 3,
+            "high": 5,
+            "mid": 4.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 12,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 10,
+          "dollars_saved": 750
+        },
+        {
+          "step": "2",
+          "step_name": "Segmentation",
+          "completed": true,
+          "baseline_days": {
+            "low": 2,
+            "high": 3,
+            "mid": 2.5
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 8,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 6,
+          "dollars_saved": 450
+        },
+        {
+          "step": "3",
+          "step_name": "SKU Selection",
+          "completed": true,
+          "baseline_days": {
+            "low": 3,
+            "high": 5,
+            "mid": 4.0
+          },
+          "ai_supported_days": {
+            "low": 0.5,
+            "high": 0.75,
+            "mid": 0.625
+          },
+          "baseline_labor_hours": 12,
+          "ai_labor_hours": 4,
+          "labor_hours_saved": 8,
+          "dollars_saved": 600
+        },
+        {
+          "step": "4",
+          "step_name": "Creative Production",
+          "completed": true,
+          "baseline_days": {
+            "low": 5,
+            "high": 10,
+            "mid": 7.5
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        },
+        {
+          "step": "5",
+          "step_name": "Layout Assembly",
+          "completed": true,
+          "baseline_days": {
+            "low": 5,
+            "high": 7,
+            "mid": 6.0
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        },
+        {
+          "step": "6",
+          "step_name": "Final Approval",
+          "completed": true,
+          "baseline_days": {
+            "low": 3,
+            "high": 7,
+            "mid": 5.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 20,
+          "ai_labor_hours": 3,
+          "labor_hours_saved": 17,
+          "dollars_saved": 1275
+        },
+        {
+          "step": "7",
+          "step_name": "Localization",
+          "completed": true,
+          "baseline_days": {
+            "low": 5,
+            "high": 8,
+            "mid": 6.5
+          },
+          "ai_supported_days": {
+            "low": 0.125,
+            "high": 0.25,
+            "mid": 0.1875
+          },
+          "baseline_labor_hours": 18,
+          "ai_labor_hours": 1,
+          "labor_hours_saved": 17,
+          "dollars_saved": 1275
+        },
+        {
+          "step": "8",
+          "step_name": "Activation",
+          "completed": true,
+          "baseline_days": {
+            "low": 1,
+            "high": 3,
+            "mid": 2.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 6,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 4,
+          "dollars_saved": 300
+        },
+        {
+          "step": "9",
+          "step_name": "Monitoring",
+          "completed": true,
+          "baseline_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 6,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 4,
+          "dollars_saved": 300
+        },
+        {
+          "step": "10",
+          "step_name": "Reporting",
+          "completed": true,
+          "baseline_days": {
+            "low": 5,
+            "high": 10,
+            "mid": 7.5
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        }
+      ],
+      "quality": {
+        "compliance_findings": 3,
+        "compliance_failures": 0,
+        "revision_rounds": 0,
+        "evidence_coverage_steps": 0,
+        "evidence_coverage_pct": 0,
+        "mcp_invocations": 0
+      }
+    },
+    {
+      "campaign_id": "MDC-2026-SS-003",
+      "campaign_name": "Summer Style",
+      "current_step": 3,
+      "is_complete": false,
+      "completed_step_count": 2,
+      "hero": {
+        "labor_hours_saved": 16.0,
+        "dollars_saved": 1200,
+        "dollars_saved_range": {
+          "low": 960,
+          "high": 1440
+        },
+        "baseline_elapsed_days": 35.0,
+        "ai_elapsed_days": 8.0,
+        "pct_reduction": 15,
+        "full_campaign_pct_reduction": 77
+      },
+      "labor_totals": {
+        "baseline_hours": 154,
+        "ai_hours": 34
+      },
+      "steps": [
+        {
+          "step": "1",
+          "step_name": "Briefing",
+          "completed": true,
+          "baseline_days": {
+            "low": 3,
+            "high": 5,
+            "mid": 4.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 12,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 10,
+          "dollars_saved": 750
+        },
+        {
+          "step": "2",
+          "step_name": "Segmentation",
+          "completed": true,
+          "baseline_days": {
+            "low": 2,
+            "high": 3,
+            "mid": 2.5
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 8,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 6,
+          "dollars_saved": 450
+        },
+        {
+          "step": "3",
+          "step_name": "SKU Selection",
+          "completed": false,
+          "baseline_days": {
+            "low": 3,
+            "high": 5,
+            "mid": 4.0
+          },
+          "ai_supported_days": {
+            "low": 0.5,
+            "high": 0.75,
+            "mid": 0.625
+          },
+          "baseline_labor_hours": 12,
+          "ai_labor_hours": 4,
+          "labor_hours_saved": 8,
+          "dollars_saved": 600
+        },
+        {
+          "step": "4",
+          "step_name": "Creative Production",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 10,
+            "mid": 7.5
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        },
+        {
+          "step": "5",
+          "step_name": "Layout Assembly",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 7,
+            "mid": 6.0
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        },
+        {
+          "step": "6",
+          "step_name": "Final Approval",
+          "completed": false,
+          "baseline_days": {
+            "low": 3,
+            "high": 7,
+            "mid": 5.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 20,
+          "ai_labor_hours": 3,
+          "labor_hours_saved": 17,
+          "dollars_saved": 1275
+        },
+        {
+          "step": "7",
+          "step_name": "Localization",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 8,
+            "mid": 6.5
+          },
+          "ai_supported_days": {
+            "low": 0.125,
+            "high": 0.25,
+            "mid": 0.1875
+          },
+          "baseline_labor_hours": 18,
+          "ai_labor_hours": 1,
+          "labor_hours_saved": 17,
+          "dollars_saved": 1275
+        },
+        {
+          "step": "8",
+          "step_name": "Activation",
+          "completed": false,
+          "baseline_days": {
+            "low": 1,
+            "high": 3,
+            "mid": 2.0
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 6,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 4,
+          "dollars_saved": 300
+        },
+        {
+          "step": "9",
+          "step_name": "Monitoring",
+          "completed": false,
+          "baseline_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "ai_supported_days": {
+            "low": 0.25,
+            "high": 0.5,
+            "mid": 0.375
+          },
+          "baseline_labor_hours": 6,
+          "ai_labor_hours": 2,
+          "labor_hours_saved": 4,
+          "dollars_saved": 300
+        },
+        {
+          "step": "10",
+          "step_name": "Reporting",
+          "completed": false,
+          "baseline_days": {
+            "low": 5,
+            "high": 10,
+            "mid": 7.5
+          },
+          "ai_supported_days": {
+            "low": 1,
+            "high": 2,
+            "mid": 1.5
+          },
+          "baseline_labor_hours": 24,
+          "ai_labor_hours": 6,
+          "labor_hours_saved": 18,
+          "dollars_saved": 1350
+        }
+      ],
+      "quality": {
+        "compliance_findings": 0,
+        "compliance_failures": 0,
+        "revision_rounds": 0,
+        "evidence_coverage_steps": 0,
+        "evidence_coverage_pct": 0,
+        "mcp_invocations": 0
+      }
+    }
+  ],
+  "campaign_count": 3,
+  "aggregate": {
+    "total_labor_hours_saved": 136.0,
+    "total_dollars_saved": 10200,
+    "savings_per_completed_campaign": 9000,
+    "projected_annual_low": 585000,
+    "projected_annual_high": 900000,
+    "annual_campaign_volume_low": 65,
+    "annual_campaign_volume_high": 100,
+    "hourly_rate": 75
+  },
+  "per_step_labor": [
+    {
+      "step": "1",
+      "step_name": "Briefing",
+      "baseline_hours": 12,
+      "ai_hours": 2
+    },
+    {
+      "step": "2",
+      "step_name": "Segmentation",
+      "baseline_hours": 8,
+      "ai_hours": 2
+    },
+    {
+      "step": "3",
+      "step_name": "SKU Selection",
+      "baseline_hours": 12,
+      "ai_hours": 4
+    },
+    {
+      "step": "4",
+      "step_name": "Creative Production",
+      "baseline_hours": 24,
+      "ai_hours": 6
+    },
+    {
+      "step": "5",
+      "step_name": "Layout Assembly",
+      "baseline_hours": 24,
+      "ai_hours": 6
+    },
+    {
+      "step": "6",
+      "step_name": "Final Approval",
+      "baseline_hours": 20,
+      "ai_hours": 3
+    },
+    {
+      "step": "7",
+      "step_name": "Localization",
+      "baseline_hours": 18,
+      "ai_hours": 1
+    },
+    {
+      "step": "8",
+      "step_name": "Activation",
+      "baseline_hours": 6,
+      "ai_hours": 2
+    },
+    {
+      "step": "9",
+      "step_name": "Monitoring",
+      "baseline_hours": 6,
+      "ai_hours": 2
+    },
+    {
+      "step": "10",
+      "step_name": "Reporting",
+      "baseline_hours": 24,
+      "ai_hours": 6
+    }
+  ],
+  "costs_not_netted": {
+    "ai_api_cost_per_campaign": "$0.50 to $2.00",
+    "ai_api_note": "5 LLM skills via TritonAI/Claude; 7 automations at negligible compute cost",
+    "pattern4_rework_per_campaign": "estimated 1-2h (~$75-$150) on ~30% of campaigns (estimated from limited testing, 2 runs, not a measured production rate)",
+    "pattern4_note": "Agentic compliance skill over-flags clean copy (Pattern 4 in test_report.md)"
+  },
+  "quality_aggregate": {
+    "total_compliance_findings": 3,
+    "total_compliance_failures": 0,
+    "total_revision_rounds": 0,
+    "total_mcp_invocations": 0
+  }
+}

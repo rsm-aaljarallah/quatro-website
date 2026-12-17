@@ -35,10 +35,24 @@ import {
   Layout,
   UserCheck,
   Award,
+  Maximize2,
+  Minimize2,
 } from "lucide-react";
 
+const LIVE_ROUTES = [
+  { label: "Home", path: "/macys/" },
+  { label: "Campaign Manager", path: "/macys/campaign-manager/" },
+  { label: "RAG Compare", path: "/macys/rag-compare/" },
+  { label: "Impact & ROI", path: "/macys/impact/" },
+  { label: "Architecture", path: "/macys/architecture/" },
+  { label: "Storyboard", path: "/macys/story/" },
+  { label: "Evals", path: "/macys/evals/" },
+];
+
 export default function MacysAICoworkerSimulator() {
-  const [activeTab, setActiveTab] = useState<"workflow" | "rag" | "personas" | "story" | "mcp" | "evals">("workflow");
+  const [activeTab, setActiveTab] = useState<"live" | "workflow" | "rag" | "personas" | "story" | "mcp" | "evals">("live");
+  const [liveRoute, setLiveRoute] = useState<string>("/macys/");
+  const [liveFullscreen, setLiveFullscreen] = useState<boolean>(false);
   
   // Workflow State
   const [selectedCampaign, setSelectedCampaign] = useState<"beauty" | "denim" | "fragrance">("beauty");
@@ -334,9 +348,17 @@ export default function MacysAICoworkerSimulator() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <a
-            href="https://github.com/rsm-msaad/macys-marketing-gui"
+            href="/macys/"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 font-bold text-xs font-['JetBrains_Mono'] hover:bg-cyan-500/30 hover:text-white transition-colors"
+          >
+            <ExternalLink size={14} /> Open Full App
+          </a>
+          <a
+            href="https://github.com/rsm-aaljarallah/macys-marketing-gui"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[rgba(232,237,245,0.05)] border border-[rgba(232,237,245,0.1)] text-[#B8C8DC] font-bold text-xs font-['JetBrains_Mono'] hover:bg-cyan-500/20 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors"
@@ -349,6 +371,7 @@ export default function MacysAICoworkerSimulator() {
       {/* Navigation Tabs */}
       <div className="flex flex-wrap gap-2 border-b border-[rgba(232,237,245,0.08)] pb-4">
         {[
+          { id: "live", label: "Live Full Application", icon: <Layout size={14} /> },
           { id: "workflow", label: "10-Step Workflow Stepper", icon: <Layers size={14} /> },
           { id: "rag", label: "Naive vs HyQ RAG Engine", icon: <Search size={14} /> },
           { id: "personas", label: "Persona Workspaces Explorer", icon: <UserCheck size={14} /> },
@@ -370,6 +393,73 @@ export default function MacysAICoworkerSimulator() {
           </button>
         ))}
       </div>
+
+      {/* TAB 0: SELF-HOSTED LIVE MACY'S APPLICATION */}
+      {activeTab === "live" && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-[rgba(10,14,26,0.6)] p-3 rounded-xl border border-[rgba(232,237,245,0.08)]">
+            <div className="flex flex-wrap gap-1.5">
+              {LIVE_ROUTES.map((route) => (
+                <button
+                  key={route.path}
+                  onClick={() => setLiveRoute(route.path)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-['JetBrains_Mono'] border transition-all ${
+                    liveRoute === route.path
+                      ? "bg-cyan-500/25 text-cyan-200 border-cyan-400 font-bold"
+                      : "bg-[rgba(5,8,16,0.5)] text-[#7A8FA8] border-[rgba(232,237,245,0.08)] hover:text-white"
+                  }`}
+                >
+                  {route.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setLiveFullscreen(true)}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[rgba(232,237,245,0.06)] border border-[rgba(232,237,245,0.12)] text-[#B8C8DC] text-xs font-['JetBrains_Mono'] hover:text-white hover:border-cyan-400/40 transition-colors"
+              >
+                <Maximize2 size={13} /> Fullscreen
+              </button>
+              <a
+                href={liveRoute}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-xs font-['JetBrains_Mono'] hover:bg-cyan-500/25 transition-colors"
+              >
+                <ExternalLink size={13} /> New Tab
+              </a>
+            </div>
+          </div>
+
+          <div
+            className={
+              liveFullscreen
+                ? "fixed inset-0 z-[120] bg-[#050810] flex flex-col"
+                : "relative w-full h-[760px] rounded-xl overflow-hidden border border-[rgba(232,237,245,0.14)] bg-[#F8F4EC]"
+            }
+          >
+            {liveFullscreen && (
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#050810] border-b border-[rgba(232,237,245,0.12)]">
+                <span className="text-xs font-['JetBrains_Mono'] text-cyan-300">
+                  Macy's AI Marketing Coworker ({liveRoute})
+                </span>
+                <button
+                  onClick={() => setLiveFullscreen(false)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-['JetBrains_Mono'] hover:bg-white/20 transition-colors"
+                >
+                  <Minimize2 size={13} /> Exit Fullscreen
+                </button>
+              </div>
+            )}
+            <iframe
+              key={liveRoute}
+              src={liveRoute}
+              title="Macy's AI Marketing Coworker Live Application"
+              className="w-full h-full flex-1 border-0 bg-[#F8F4EC]"
+            />
+          </div>
+        </div>
+      )}
 
       {/* TAB 1: 10-STEP WORKFLOW SIMULATOR */}
       {activeTab === "workflow" && (
@@ -734,7 +824,7 @@ export default function MacysAICoworkerSimulator() {
 
             <div className="pt-6 flex justify-between items-center text-[10px] text-[#5A7A9A]">
               <span>Course: MGT 449 (GenAI for Business)</span>
-              <span>Authors: Merna Saad, Abdullah AlJarallah, Shankar D.</span>
+              <span>Author: Abdullah AlJarallah</span>
             </div>
           </div>
         </div>

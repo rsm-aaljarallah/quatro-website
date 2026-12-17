@@ -69,7 +69,7 @@ export default function VenturesSection() {
   return (
     <section
       id="ventures"
-      className="py-24 relative"
+      className="py-24 relative overflow-hidden"
       style={{ background: "linear-gradient(180deg, #0D1525 0%, #0A0E1A 100%)" }}
     >
       {/* Background accent */}

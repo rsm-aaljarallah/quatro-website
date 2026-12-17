@@ -27,7 +27,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,6 +51,14 @@ export default function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
+    if (location !== "/") {
+      setLocation("/");
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+      return;
+    }
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -69,14 +77,16 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo / Name */}
-          <motion.div className="flex items-center gap-3" whileHover={{ scale: 1.02 }}>
-            <div className="w-8 h-8 rounded-sm bg-gradient-to-br from-[#B8C8DC] to-[#7A8FA8] flex items-center justify-center text-[#0A0E1A] font-bold text-sm font-mono">
-              AA
-            </div>
-            <span className="font-['Playfair_Display'] font-bold text-white text-sm tracking-wide hidden sm:block">
-              Abdullah Aljarallah
-            </span>
-          </motion.div>
+          <Link href="/">
+            <motion.div className="flex items-center gap-3 cursor-pointer" whileHover={{ scale: 1.02 }}>
+              <div className="w-8 h-8 rounded-sm bg-gradient-to-br from-[#B8C8DC] to-[#7A8FA8] flex items-center justify-center text-[#0A0E1A] font-bold text-sm font-mono">
+                AA
+              </div>
+              <span className="font-['Playfair_Display'] font-bold text-white text-sm tracking-wide hidden sm:block">
+                Abdullah Aljarallah
+              </span>
+            </motion.div>
+          </Link>
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-0.5">
@@ -133,11 +143,11 @@ export default function Navbar() {
           {/* CTA + Mobile Toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="mailto:mr.a.aljarallah@gmail.com"
+              href="mailto:mr.a.aljarallah@gmail.com?subject=Consultancy%20Inquiry"
               className="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-sm bg-gradient-to-r from-[#7A8FA8] to-[#B8C8DC] text-[#0A0E1A] text-sm font-['Playfair_Display'] font-bold transition-all duration-200 hover:shadow-[0_0_20px_rgba(184,200,220,0.4)] hover:scale-105"
             >
               <Mail size={13} />
-              Hire Me
+              Get Consultancy
             </a>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -189,11 +199,11 @@ export default function Navbar() {
                 View Executive CV
               </button>
               <a
-                href="mailto:mr.a.aljarallah@gmail.com"
+                href="mailto:mr.a.aljarallah@gmail.com?subject=Consultancy%20Inquiry"
                 className="flex items-center gap-2 px-4 py-3 mt-2 rounded-sm bg-gradient-to-r from-[#7A8FA8] to-[#B8C8DC] text-[#0A0E1A] text-sm font-['Playfair_Display'] font-bold"
               >
                 <Mail size={14} />
-                Hire Me
+                Get Consultancy
               </a>
             </div>
           </motion.div>

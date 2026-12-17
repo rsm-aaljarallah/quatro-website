@@ -31,7 +31,7 @@ export const projects = [
   {
     id: "macys-ai-coworker",
     title: "Macy's AI Marketing Coworker",
-    type: "Team Project",
+    type: "Featured Project",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/114078457/ULQx4AJViqVMVWnbawSWeU/project_macys_dark-YCoRpRaiXXvckqiTxdGxXu.webp",
     tags: ["Next.js", "Python", "LLMs", "RAG"],
     summary: {
@@ -52,6 +52,20 @@ export const projects = [
       approach: "Developed a Bayesian hierarchical model using PyMC to incorporate adstock and diminishing returns.",
       stack: ["Python", "PyMC", "ArviZ", "Streamlit", "Pandas"],
       result: "Achieved 15% better out-of-sample prediction and provided actionable ROAS distributions for executives."
+    }
+  },
+  {
+    id: "olist-delivery-promise",
+    title: "Olist Delivery Promise",
+    type: "BI & Lakehouse",
+    coverImage: "/project_olist.png",
+    tags: ["Databricks", "SQL", "Unity Catalog", "Genie"],
+    url: "/olist-story/index.html",
+    summary: {
+      problem: "Olist customers see a promised delivery date at checkout. We asked where Olist breaks that promise, what broken promises cost in reviews, and what to fix first.",
+      approach: "Built a medallion lakehouse in Databricks over 99,441 Brazilian marketplace orders from 13 raw files: 31 Silver cleaning rules with quarantine, a Kimball star schema updated via MERGE, a governed metric view, 26 automated quality checks, three AI/BI dashboards, a Genie space, and ai_classify review labelling.",
+      stack: ["Databricks SQL", "Unity Catalog", "Delta Lake", "AI/BI Dashboards", "Genie", "Python", "Claude"],
+      result: "Found that the 8.6% of orders breaking their delivery promise draw 36.7% of 1 and 2 star reviews, one route (São Paulo to Rio) carries more excess late orders than the next nine combined, and all 99,441 orders matched an independent pandas audit across 18 fields."
     }
   },
   {
@@ -183,7 +197,7 @@ export default function ProjectsSection() {
           className="flex items-center justify-center gap-4 mb-16"
         >
           <div className="flex-1 section-divider" />
-          <div className="mono-label tracking-[0.2em]">05 / Projects</div>
+          <div className="mono-label tracking-[0.2em]">04 / Projects</div>
           <div className="flex-1 section-divider" />
         </motion.div>
 

@@ -1,5 +1,6 @@
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Download, FileText, ExternalLink } from "lucide-react";
+import { X, Download, FileText } from "lucide-react";
 
 interface CVModalProps {
   isOpen: boolean;
@@ -7,7 +8,9 @@ interface CVModalProps {
 }
 
 export default function CVModal({ isOpen, onClose }: CVModalProps) {
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-8">
@@ -69,6 +72,7 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

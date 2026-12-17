@@ -28,14 +28,14 @@ const socialLinks = [
 ];
 
 const agentResponses: Record<string, string> = {
-  "What is your core expertise?": "Abdullah bridges the gap between Marketing Strategy and Data Science. His core expertise lies in Bayesian Marketing Mix Modeling (MMM), causal inference, and building agentic systems using LLMs and MCP to measure and optimize $30M+ media portfolios.",
-  "What tools do you use?": "His primary stack includes Python, PyMC for probabilistic programming, SQL, Next.js for agentic frontends, and the Model Context Protocol (MCP) for LLM integrations.",
-  "Are you open to work?": "Yes. Abdullah is currently completing his MSBA at UC San Diego (STEM-designated) and is actively targeting Marketing Science, Measurement, and Applied AI roles across the US and MENA regions."
+  "What is your core expertise?": "Abdullah bridges the gap between Marketing Strategy and Data Science. His core expertise lies in Bayesian Marketing Mix Modeling (MMM), causal inference, Databricks lakehouse systems, and building agentic systems using LLMs and MCP to measure and optimize $30M+ media portfolios.",
+  "What tools do you use?": "His primary stack includes Python, PyMC for probabilistic programming, SQL, Databricks (Unity Catalog, Delta Lake, AI/BI, Genie), Next.js for agentic frontends, and the Model Context Protocol (MCP) for LLM integrations.",
+  "Are you open to consulting?": "Yes. Abdullah graduated with a STEM-designated MSBA from UC San Diego (Beta Gamma Sigma, Dec 2026) and advises teams on Marketing Science, Bayesian MMM, Measurement, and Applied AI across the US and MENA regions."
 };
 
 function AgentTerminal() {
   const [history, setHistory] = useState<{type: 'cmd' | 'resp' | 'sys', text: React.ReactNode}[]>([
-    { type: 'sys', text: <span>$ init profile --agent<br/><span className="text-green-400">Loading candidate data... [OK]</span><br/>Type <span className="text-cyan-400">/help</span> to see available commands.</span> }
+    { type: 'sys', text: <span>$ init profile --agent<br/><span className="text-green-400">Loading profile data... [OK]</span><br/>Type <span className="text-cyan-400">/help</span> to see available commands.</span> }
   ]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -79,9 +79,9 @@ function AgentTerminal() {
         responseText = <span className="text-green-400">Opening mail client...</span>;
         window.location.href = 'mailto:mr.a.aljarallah@gmail.com';
       } else if (command === "/skills") {
-        responseText = "Bayesian MMM, Causal Inference, Python, PyMC, Streamlit, Claude/MCP Agent Design.";
+        responseText = "Bayesian MMM, Causal Inference, Python, PyMC, SQL, Databricks (Unity Catalog, Delta Lake, AI/BI, Genie), Streamlit, Claude/MCP Agent Design.";
       } else if (command === "/clear") {
-        setHistory([{ type: 'sys', text: <span>$ init profile --agent<br/><span className="text-green-400">Loading candidate data... [OK]</span><br/>Type <span className="text-cyan-400">/help</span> to see available commands.</span> }]);
+        setHistory([{ type: 'sys', text: <span>$ init profile --agent<br/><span className="text-green-400">Loading profile data... [OK]</span><br/>Type <span className="text-cyan-400">/help</span> to see available commands.</span> }]);
         setIsTyping(false);
         return;
       } else if (agentResponses[cmd]) {
@@ -190,7 +190,7 @@ export default function ContactSection() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-4 mb-16"
           >
-            <div className="mono-label tracking-[0.2em]">09 / Contact</div>
+            <div className="mono-label tracking-[0.2em]">10 / Contact</div>
             <div className="flex-1 section-divider" />
           </motion.div>
 
@@ -208,9 +208,9 @@ export default function ContactSection() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Data-Driven</span>
               </h2>
               <p className="font-['Lato'] text-[#7A8FA8] text-lg leading-relaxed mb-8">
-                Whether you're looking for a business analytics expert, a
-                marketing strategist, or someone who can bridge the gap between
-                data and decisions — I'd love to connect.
+                Whether you're looking for a marketing measurement consultancy,
+                data strategy advisory, or an AI systems partner who bridges
+                analytics and executive decisions — let's connect.
               </p>
 
               {/* Contact methods */}
