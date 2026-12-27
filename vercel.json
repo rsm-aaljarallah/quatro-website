@@ -14,6 +14,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/shoulder-rehab", "destination": "/shoulder-rehab/index.html" },
+    { "source": "/shoulder-rehab/", "destination": "/shoulder-rehab/index.html" },
     { "source": "/olist-story", "destination": "/olist-story/index.html" },
     { "source": "/olist-story/", "destination": "/olist-story/index.html" },
     { "source": "/macys", "destination": "/macys/index.html" },
